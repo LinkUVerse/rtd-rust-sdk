@@ -6,7 +6,7 @@ use rtd_rpc::Client;
 use rtd_rpc::client::HeadersInterceptor;
 use rtd_rpc::headers::MAX_PROTOCOL_VERSION;
 use rtd_rpc::headers::X_SUI_CLIENT_PROTOCOL_VERSION;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 
 /// Echoes the received header back as `server`.
 struct MockServer;

@@ -15,14 +15,14 @@ use super::Position;
 use super::Progress;
 use super::RpcFuture;
 use super::SubscriptionAdapter;
-use crate::proto::sui::rpc::v2::Checkpoint;
-use crate::proto::sui::rpc::v2::ListCheckpointsRequest;
-use crate::proto::sui::rpc::v2::ListCheckpointsResponse;
-use crate::proto::sui::rpc::v2::QueryEnd;
-use crate::proto::sui::rpc::v2::QueryOptions;
-use crate::proto::sui::rpc::v2::SubscribeCheckpointsRequest;
-use crate::proto::sui::rpc::v2::SubscribeCheckpointsResponse;
-use crate::proto::sui::rpc::v2::Watermark;
+use crate::proto::rtd::rpc::v2::Checkpoint;
+use crate::proto::rtd::rpc::v2::ListCheckpointsRequest;
+use crate::proto::rtd::rpc::v2::ListCheckpointsResponse;
+use crate::proto::rtd::rpc::v2::QueryEnd;
+use crate::proto::rtd::rpc::v2::QueryOptions;
+use crate::proto::rtd::rpc::v2::SubscribeCheckpointsRequest;
+use crate::proto::rtd::rpc::v2::SubscribeCheckpointsResponse;
+use crate::proto::rtd::rpc::v2::Watermark;
 
 pub(in crate::client::ledger_streams) struct CheckpointAdapter;
 

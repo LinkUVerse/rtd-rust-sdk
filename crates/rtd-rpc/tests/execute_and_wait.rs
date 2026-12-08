@@ -28,7 +28,7 @@ use proto::transaction_execution_service_server::TransactionExecutionService;
 use proto::transaction_execution_service_server::TransactionExecutionServiceServer;
 use rtd_rpc::Client;
 use rtd_rpc::client::ExecuteAndWaitError;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 use tonic::codegen::BoxStream;
 
 /// How often the mock ledger's tip advances by one checkpoint.

@@ -20,7 +20,7 @@ use rtd_rpc::client::LedgerStreamEvent;
 use rtd_rpc::client::LedgerStreamFamily;
 use rtd_rpc::client::LedgerStreamOperation;
 use rtd_rpc::client::LedgerStreamStage;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 use tokio::sync::mpsc;
 
 #[tokio::test(start_paused = true)]

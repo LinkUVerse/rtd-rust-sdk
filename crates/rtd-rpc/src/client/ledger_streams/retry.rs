@@ -8,7 +8,7 @@ use tonic::Code;
 use tonic::Status;
 
 use crate::proto::google::rpc::ErrorInfo;
-use crate::proto::sui::rpc::v2::ErrorReason;
+use crate::proto::rtd::rpc::v2::ErrorReason;
 
 use super::observability::LedgerStreamEvent;
 use super::observability::LedgerStreamFamily;

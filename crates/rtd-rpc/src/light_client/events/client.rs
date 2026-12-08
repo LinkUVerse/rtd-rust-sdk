@@ -26,13 +26,13 @@ use crate::field::FieldMaskUtil;
 use crate::light_client::CheckpointObjectProof;
 use crate::light_client::LightClient;
 use crate::light_client::error::LightClientError;
-use crate::proto::sui::rpc::v2::EventFilter;
-use crate::proto::sui::rpc::v2::ExecutedTransaction;
-use crate::proto::sui::rpc::v2::ListTransactionsRequest;
-use crate::proto::sui::rpc::v2::QueryOptions;
-use crate::proto::sui::rpc::v2::TransactionFilter;
-use crate::proto::sui::rpc::v2::filter::event;
-use crate::proto::sui::rpc::v2::filter::transaction;
+use crate::proto::rtd::rpc::v2::EventFilter;
+use crate::proto::rtd::rpc::v2::ExecutedTransaction;
+use crate::proto::rtd::rpc::v2::ListTransactionsRequest;
+use crate::proto::rtd::rpc::v2::QueryOptions;
+use crate::proto::rtd::rpc::v2::TransactionFilter;
+use crate::proto::rtd::rpc::v2::filter::event;
+use crate::proto::rtd::rpc::v2::filter::transaction;
 
 /// A streaming verifier for a single authenticated event stream.
 ///

@@ -10,10 +10,10 @@ use tonic::codegen::BoxStream;
 use super::super::Client;
 use super::super::Result;
 use super::observability::LedgerStreamFamily;
-use crate::proto::sui::rpc::v2::Ordering;
-use crate::proto::sui::rpc::v2::QueryEnd;
-use crate::proto::sui::rpc::v2::QueryOptions;
-use crate::proto::sui::rpc::v2::Watermark;
+use crate::proto::rtd::rpc::v2::Ordering;
+use crate::proto::rtd::rpc::v2::QueryEnd;
+use crate::proto::rtd::rpc::v2::QueryOptions;
+use crate::proto::rtd::rpc::v2::Watermark;
 
 mod checkpoint;
 mod event;

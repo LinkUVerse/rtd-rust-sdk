@@ -37,7 +37,7 @@ use super::subscription::GapReplay;
 use super::subscription::LiveSubscription;
 use super::types::Delivery;
 use super::types::LedgerStreamConfig;
-use crate::proto::sui::rpc::v2::GetServiceInfoRequest;
+use crate::proto::rtd::rpc::v2::GetServiceInfoRequest;
 
 enum Phase<A: SubscriptionAdapter> {
     /// Lists one match after a bare resume cursor to learn its position, then resumes there.

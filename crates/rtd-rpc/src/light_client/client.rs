@@ -13,7 +13,7 @@ use crate::Client;
 use crate::field::FieldMask;
 use crate::field::FieldMaskUtil;
 use crate::proto::TryFromProtoError;
-use crate::proto::sui::rpc::v2::GetCheckpointRequest;
+use crate::proto::rtd::rpc::v2::GetCheckpointRequest;
 use crate::proto::sui::rpc::v2alpha::GetCheckpointObjectProofRequest;
 use crate::proto::sui::rpc::v2alpha::get_checkpoint_object_proof_response;
 
@@ -46,7 +46,7 @@ use super::ratchet::ratchet_to_checkpoint_with_config;
 /// checkpoint when it wasn't modified there must use a separate query
 /// — for example, ratchet back to the most recent modification, or use
 /// an unauthenticated read via
-/// [`LedgerService.GetObject`](crate::proto::sui::rpc::v2::ledger_service_client::LedgerServiceClient).
+/// [`LedgerService.GetObject`](crate::proto::rtd::rpc::v2::ledger_service_client::LedgerServiceClient).
 /// An authenticated "current state at this checkpoint when unmodified"
 /// query is future work tied to a different commitment scheme.
 ///

@@ -12,7 +12,7 @@ use futures::StreamExt;
 use proto::state_service_server::StateService;
 use proto::state_service_server::StateServiceServer;
 use rtd_rpc::Client;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 
 /// A scripted `StateService`: each `ListOwnedObjects` page is selected by the
 /// request's `page_token` (the page index, or absent for the first page).

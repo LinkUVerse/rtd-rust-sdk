@@ -41,7 +41,7 @@ use rtd_rpc::client::EventStreamStart;
 use rtd_rpc::client::ListConfig;
 use rtd_rpc::client::TransactionStreamRequest;
 use rtd_rpc::client::TransactionStreamStart;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 use tokio::sync::mpsc;
 
 #[tokio::test]

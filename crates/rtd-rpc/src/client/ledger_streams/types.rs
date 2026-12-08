@@ -7,11 +7,11 @@ use super::observability::LedgerStreamEvent;
 use super::observability::LedgerStreamObserver;
 use super::observability::ListEvent;
 use super::observability::ListObserver;
-use crate::proto::sui::rpc::v2::Checkpoint;
-use crate::proto::sui::rpc::v2::Event;
-use crate::proto::sui::rpc::v2::EventFilter;
-use crate::proto::sui::rpc::v2::ExecutedTransaction;
-use crate::proto::sui::rpc::v2::TransactionFilter;
+use crate::proto::rtd::rpc::v2::Checkpoint;
+use crate::proto::rtd::rpc::v2::Event;
+use crate::proto::rtd::rpc::v2::EventFilter;
+use crate::proto::rtd::rpc::v2::ExecutedTransaction;
+use crate::proto::rtd::rpc::v2::TransactionFilter;
 use prost::bytes::Bytes;
 use prost_types::FieldMask;
 

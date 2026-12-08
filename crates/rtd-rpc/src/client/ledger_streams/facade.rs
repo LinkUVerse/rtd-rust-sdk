@@ -20,15 +20,15 @@ use super::types::ListConfig;
 use super::types::TransactionStreamFrame;
 use super::types::TransactionStreamRequest;
 use super::types::TransactionStreamStart;
-use crate::proto::sui::rpc::v2::ListCheckpointsRequest;
-use crate::proto::sui::rpc::v2::ListCheckpointsResponse;
-use crate::proto::sui::rpc::v2::ListEventsRequest;
-use crate::proto::sui::rpc::v2::ListEventsResponse;
-use crate::proto::sui::rpc::v2::ListTransactionsRequest;
-use crate::proto::sui::rpc::v2::ListTransactionsResponse;
-use crate::proto::sui::rpc::v2::SubscribeCheckpointsRequest;
-use crate::proto::sui::rpc::v2::SubscribeEventsRequest;
-use crate::proto::sui::rpc::v2::SubscribeTransactionsRequest;
+use crate::proto::rtd::rpc::v2::ListCheckpointsRequest;
+use crate::proto::rtd::rpc::v2::ListCheckpointsResponse;
+use crate::proto::rtd::rpc::v2::ListEventsRequest;
+use crate::proto::rtd::rpc::v2::ListEventsResponse;
+use crate::proto::rtd::rpc::v2::ListTransactionsRequest;
+use crate::proto::rtd::rpc::v2::ListTransactionsResponse;
+use crate::proto::rtd::rpc::v2::SubscribeCheckpointsRequest;
+use crate::proto::rtd::rpc::v2::SubscribeEventsRequest;
+use crate::proto::rtd::rpc::v2::SubscribeTransactionsRequest;
 
 impl Client {
     /// Paginates `ListCheckpoints` requests into a stream of raw response pages.

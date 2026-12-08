@@ -33,7 +33,7 @@ use rtd_rpc::client::LedgerStreamOperation;
 use rtd_rpc::client::LedgerStreamStage;
 use rtd_rpc::client::TransactionStreamRequest;
 use rtd_rpc::client::TransactionStreamStart;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 use tokio::sync::mpsc;
 
 #[tokio::test]

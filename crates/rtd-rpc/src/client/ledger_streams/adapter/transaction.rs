@@ -13,14 +13,14 @@ use super::Progress;
 use super::RpcFuture;
 use super::SubscriptionAdapter;
 use super::parse_opaque_live_frame;
-use crate::proto::sui::rpc::v2::ExecutedTransaction;
-use crate::proto::sui::rpc::v2::ListTransactionsRequest;
-use crate::proto::sui::rpc::v2::ListTransactionsResponse;
-use crate::proto::sui::rpc::v2::QueryEnd;
-use crate::proto::sui::rpc::v2::QueryOptions;
-use crate::proto::sui::rpc::v2::SubscribeTransactionsRequest;
-use crate::proto::sui::rpc::v2::SubscribeTransactionsResponse;
-use crate::proto::sui::rpc::v2::Watermark;
+use crate::proto::rtd::rpc::v2::ExecutedTransaction;
+use crate::proto::rtd::rpc::v2::ListTransactionsRequest;
+use crate::proto::rtd::rpc::v2::ListTransactionsResponse;
+use crate::proto::rtd::rpc::v2::QueryEnd;
+use crate::proto::rtd::rpc::v2::QueryOptions;
+use crate::proto::rtd::rpc::v2::SubscribeTransactionsRequest;
+use crate::proto::rtd::rpc::v2::SubscribeTransactionsResponse;
+use crate::proto::rtd::rpc::v2::Watermark;
 
 pub(in crate::client::ledger_streams) struct TransactionAdapter;
 

@@ -13,14 +13,14 @@ use super::Progress;
 use super::RpcFuture;
 use super::SubscriptionAdapter;
 use super::parse_opaque_live_frame;
-use crate::proto::sui::rpc::v2::Event;
-use crate::proto::sui::rpc::v2::ListEventsRequest;
-use crate::proto::sui::rpc::v2::ListEventsResponse;
-use crate::proto::sui::rpc::v2::QueryEnd;
-use crate::proto::sui::rpc::v2::QueryOptions;
-use crate::proto::sui::rpc::v2::SubscribeEventsRequest;
-use crate::proto::sui::rpc::v2::SubscribeEventsResponse;
-use crate::proto::sui::rpc::v2::Watermark;
+use crate::proto::rtd::rpc::v2::Event;
+use crate::proto::rtd::rpc::v2::ListEventsRequest;
+use crate::proto::rtd::rpc::v2::ListEventsResponse;
+use crate::proto::rtd::rpc::v2::QueryEnd;
+use crate::proto::rtd::rpc::v2::QueryOptions;
+use crate::proto::rtd::rpc::v2::SubscribeEventsRequest;
+use crate::proto::rtd::rpc::v2::SubscribeEventsResponse;
+use crate::proto::rtd::rpc::v2::Watermark;
 
 pub(in crate::client::ledger_streams) struct EventAdapter;
 

@@ -37,7 +37,7 @@ use rtd_rpc::client::LedgerStreamConfig;
 use rtd_rpc::client::LedgerStreamEvent;
 use rtd_rpc::client::TransactionStreamRequest;
 use rtd_rpc::client::TransactionStreamStart;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 
 #[tokio::test]
 async fn steady_live_streams_yield_advanced_progress_only_frames() {

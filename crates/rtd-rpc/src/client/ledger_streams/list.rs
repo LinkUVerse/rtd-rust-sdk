@@ -27,9 +27,9 @@ use super::retry::RequestBounds;
 use super::retry::RetryState;
 use super::retry::backoff_delay;
 use super::types::LedgerStreamConfig;
-use crate::proto::sui::rpc::v2::QueryEnd;
-use crate::proto::sui::rpc::v2::QueryEndReason;
-use crate::proto::sui::rpc::v2::Watermark;
+use crate::proto::rtd::rpc::v2::QueryEnd;
+use crate::proto::rtd::rpc::v2::QueryEndReason;
+use crate::proto::rtd::rpc::v2::Watermark;
 
 /// Permitted `CheckpointBound` and `CursorBound` endings, with or without prior progress.
 #[derive(Clone, Copy)]

@@ -3,7 +3,7 @@ use tonic::Status;
 use super::super::super::Result;
 use super::super::types::Position;
 use super::ListScanDirection;
-use crate::proto::sui::rpc::v2::LedgerPosition;
+use crate::proto::rtd::rpc::v2::LedgerPosition;
 
 /// The fields of an item key, which also bound the fields of positions in its family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

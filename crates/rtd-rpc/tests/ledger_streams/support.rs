@@ -15,7 +15,7 @@ use rtd_rpc::client::LedgerStreamConfig;
 use rtd_rpc::client::LedgerStreamEvent;
 use rtd_rpc::client::ListConfig;
 use rtd_rpc::client::Position;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 use tokio::sync::mpsc;
 use tonic::codegen::BoxStream;
 use tower::ServiceBuilder;

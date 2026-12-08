@@ -40,7 +40,7 @@ use rtd_rpc::client::EventStreamStart;
 use rtd_rpc::client::TransactionStreamFrame;
 use rtd_rpc::client::TransactionStreamRequest;
 use rtd_rpc::client::TransactionStreamStart;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 
 const MISSING_SUBSCRIPTION_POSITION: &str = "subscription watermark is missing its \
      cursor_position; servers that predate cursor positions do not send it";

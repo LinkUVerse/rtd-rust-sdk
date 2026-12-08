@@ -34,8 +34,8 @@ use rtd_sdk_types::ValidatorCommittee;
 use crate::Client;
 use crate::field::FieldMask;
 use crate::field::FieldMaskUtil;
-use crate::proto::sui::rpc::v2::GetCheckpointRequest;
-use crate::proto::sui::rpc::v2::GetEpochRequest;
+use crate::proto::rtd::rpc::v2::GetCheckpointRequest;
+use crate::proto::rtd::rpc::v2::GetEpochRequest;
 
 use super::EpochCache;
 use super::RatchetConfig;
@@ -170,7 +170,7 @@ async fn fetch_one_epoch(
     archive: Option<&mut Client>,
     epoch_number: u64,
     config: &RatchetConfig,
-) -> Result<crate::proto::sui::rpc::v2::Epoch, LightClientError> {
+) -> Result<crate::proto::rtd::rpc::v2::Epoch, LightClientError> {
     if let Some(archive) = archive {
         let request = GetEpochRequest::new(epoch_number)
             .with_read_mask(FieldMask::from_paths(["last_checkpoint"]));

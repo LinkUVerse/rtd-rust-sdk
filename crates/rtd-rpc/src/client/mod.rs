@@ -52,12 +52,12 @@ pub use ledger_streams::TransactionStreamStart;
 mod transaction_execution;
 pub use transaction_execution::ExecuteAndWaitError;
 
-use crate::proto::sui::rpc::v2::ledger_service_client::LedgerServiceClient;
-use crate::proto::sui::rpc::v2::move_package_service_client::MovePackageServiceClient;
-use crate::proto::sui::rpc::v2::signature_verification_service_client::SignatureVerificationServiceClient;
-use crate::proto::sui::rpc::v2::state_service_client::StateServiceClient;
-use crate::proto::sui::rpc::v2::subscription_service_client::SubscriptionServiceClient;
-use crate::proto::sui::rpc::v2::transaction_execution_service_client::TransactionExecutionServiceClient;
+use crate::proto::rtd::rpc::v2::ledger_service_client::LedgerServiceClient;
+use crate::proto::rtd::rpc::v2::move_package_service_client::MovePackageServiceClient;
+use crate::proto::rtd::rpc::v2::signature_verification_service_client::SignatureVerificationServiceClient;
+use crate::proto::rtd::rpc::v2::state_service_client::StateServiceClient;
+use crate::proto::rtd::rpc::v2::subscription_service_client::SubscriptionServiceClient;
+use crate::proto::rtd::rpc::v2::transaction_execution_service_client::TransactionExecutionServiceClient;
 #[cfg(feature = "unstable")]
 use crate::proto::sui::rpc::v2alpha::proof_service_client::ProofServiceClient;
 
@@ -124,7 +124,7 @@ const DEFAULT_HTTP2_CONNECTION_WINDOW_SIZE: u32 = 64 * 1024 * 1024;
 /// ```no_run
 /// # use futures::StreamExt;
 /// # use rtd_rpc::field::{FieldMask, FieldMaskUtil};
-/// # use rtd_rpc::proto::sui::rpc::v2::ExecutedTransaction;
+/// # use rtd_rpc::proto::rtd::rpc::v2::ExecutedTransaction;
 /// # use rtd_rpc::Client;
 /// # use rtd_rpc::client::{Position, TransactionStreamRequest, TransactionStreamStart};
 /// # use prost::bytes::Bytes;

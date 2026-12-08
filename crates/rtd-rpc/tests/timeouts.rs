@@ -23,7 +23,7 @@ use proto::ledger_service_server::LedgerServiceServer;
 use proto::subscription_service_server::SubscriptionService;
 use proto::subscription_service_server::SubscriptionServiceServer;
 use rtd_rpc::Client;
-use rtd_rpc::proto::sui::rpc::v2 as proto;
+use rtd_rpc::proto::rtd::rpc::v2 as proto;
 
 /// Bound for calls that must complete or fail promptly; generous so slow CI
 /// machines do not flake, but far below [`UNARY_STALL`], so hitting it means
