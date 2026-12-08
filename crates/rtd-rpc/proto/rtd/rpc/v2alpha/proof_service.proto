@@ -93,7 +93,7 @@ message MerkleNonInclusionProof {
 // proof that authenticates it against the tree root.
 message MerkleNeighbourLeaf {
   // The object reference stored at this leaf.
-  optional sui.rpc.v2.ObjectReference leaf = 1;
+  optional rtd.rpc.v2.ObjectReference leaf = 1;
 
   // Inclusion proof for `leaf` at its position in the tree.
   optional MerkleProof merkle_proof = 2;
@@ -119,7 +119,7 @@ message OcsInclusionProof {
   // and `object_data` is absent. Consumers that only care whether
   // the object is live after the change can check `object_data`
   // presence instead of inspecting the digest.
-  optional sui.rpc.v2.ObjectReference object_ref = 1;
+  optional rtd.rpc.v2.ObjectReference object_ref = 1;
 
   // Merkle inclusion proof for the leaf.
   optional MerkleProof merkle_proof = 2;
