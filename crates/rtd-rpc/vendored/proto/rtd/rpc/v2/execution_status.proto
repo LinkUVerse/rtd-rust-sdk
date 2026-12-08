@@ -65,7 +65,7 @@ message ExecutionError {
     PUBLISH_ERROR_NON_ZERO_ADDRESS = 10;
 
     // Sui Move bytecode verification error.
-    SUI_MOVE_VERIFICATION_ERROR = 11;
+    RTD_MOVE_VERIFICATION_ERROR = 11;
 
     //
     // MoveVm errors.
@@ -146,7 +146,7 @@ message ExecutionError {
     CERTIFICATE_DENIED = 30;
 
     // Sui Move bytecode verification timed out.
-    SUI_MOVE_VERIFICATION_TIMEDOUT = 31;
+    RTD_MOVE_VERIFICATION_TIMEDOUT = 31;
 
     // The requested consensus object operation is not allowed.
     CONSENSUS_OBJECT_OPERATION_NOT_ALLOWED = 32;
