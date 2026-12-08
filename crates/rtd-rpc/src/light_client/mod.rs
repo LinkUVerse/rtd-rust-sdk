@@ -10,7 +10,7 @@
 //!   cache forward by fetching and BLS-verifying each epoch's last
 //!   checkpoint summary.
 //! - The high-level `LightClient` (in a follow-up commit) ties together
-//!   the alpha `ProofService` (see [`crate::proto::sui::rpc::v2alpha`]),
+//!   the alpha `ProofService` (see [`crate::proto::rtd::rpc::v2alpha`]),
 //!   the ratchet, and the OCS proof verifier in
 //!   `rtd_sdk_types::proof` to authenticate `ObjectReference`s against
 //!   the network's validator committee end-to-end.

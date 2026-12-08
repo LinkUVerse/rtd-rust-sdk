@@ -14,8 +14,8 @@ use crate::field::FieldMask;
 use crate::field::FieldMaskUtil;
 use crate::proto::TryFromProtoError;
 use crate::proto::rtd::rpc::v2::GetCheckpointRequest;
-use crate::proto::sui::rpc::v2alpha::GetCheckpointObjectProofRequest;
-use crate::proto::sui::rpc::v2alpha::get_checkpoint_object_proof_response;
+use crate::proto::rtd::rpc::v2alpha::GetCheckpointObjectProofRequest;
+use crate::proto::rtd::rpc::v2alpha::get_checkpoint_object_proof_response;
 
 use super::EpochCache;
 use super::RatchetConfig;
@@ -177,7 +177,7 @@ impl LightClient {
     /// The full chain of trust:
     ///
     /// 1. Call the alpha
-    ///    [`ProofService.GetCheckpointObjectProof`](crate::proto::sui::rpc::v2alpha::proof_service_client)
+    ///    [`ProofService.GetCheckpointObjectProof`](crate::proto::rtd::rpc::v2alpha::proof_service_client)
     ///    RPC with `(object_id, checkpoint_seq)`.
     /// 2. Ratchet the epoch cache forward to cover the checkpoint
     ///    whose summary the server returned, BLS-verifying each
@@ -276,7 +276,7 @@ impl LightClient {
 fn verify_inclusion(
     signed_summary: &SignedCheckpointSummary,
     object_id: &Address,
-    inclusion_proto: crate::proto::sui::rpc::v2alpha::OcsInclusionProof,
+    inclusion_proto: crate::proto::rtd::rpc::v2alpha::OcsInclusionProof,
 ) -> Result<CheckpointObjectProof, LightClientError> {
     let object_ref_proto = inclusion_proto
         .object_ref
@@ -328,7 +328,7 @@ fn verify_inclusion(
 fn verify_non_inclusion(
     signed_summary: &SignedCheckpointSummary,
     object_id: &Address,
-    non_inclusion_proto: crate::proto::sui::rpc::v2alpha::OcsNonInclusionProof,
+    non_inclusion_proto: crate::proto::rtd::rpc::v2alpha::OcsNonInclusionProof,
 ) -> Result<CheckpointObjectProof, LightClientError> {
     let non_inclusion_proof: OcsNonInclusionProof = (&non_inclusion_proto).try_into()?;
     non_inclusion_proof.verify(&signed_summary.checkpoint, object_id)?;

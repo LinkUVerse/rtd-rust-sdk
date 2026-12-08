@@ -59,7 +59,7 @@ use crate::proto::rtd::rpc::v2::state_service_client::StateServiceClient;
 use crate::proto::rtd::rpc::v2::subscription_service_client::SubscriptionServiceClient;
 use crate::proto::rtd::rpc::v2::transaction_execution_service_client::TransactionExecutionServiceClient;
 #[cfg(feature = "unstable")]
-use crate::proto::sui::rpc::v2alpha::proof_service_client::ProofServiceClient;
+use crate::proto::rtd::rpc::v2alpha::proof_service_client::ProofServiceClient;
 
 type Result<T, E = tonic::Status> = std::result::Result<T, E>;
 type BoxError = Box<dyn std::error::Error + Send + Sync + 'static>;
