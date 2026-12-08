@@ -129,7 +129,7 @@ fn main() {
         .out_dir(&out_dir)
         .ignore_unknown_fields()
         .btree_map(["."])
-        .build(&[".google.rpc", ".sui"])
+        .build(&[".google.rpc", ".rtd"])
         .unwrap();
 
     for (package, fds) in packages {
