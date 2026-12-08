@@ -11,7 +11,7 @@ use crate::error::Error;
 use crate::scalars::DateTime;
 
 /// A balance change from a transaction (re-exported from rtd-rpc).
-pub use rtd_rpc::proto::rtd::rpc::v2::BalanceChange;
+pub use rtd_rpc::proto::sui::rpc::v2::BalanceChange;
 
 /// A transaction response containing the transaction data and its effects.
 ///
@@ -46,7 +46,7 @@ impl Client {
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
     /// use rtd_graphql::Client;
     ///
-    /// let client = Client::new("https://graphql.mainnet.rtd.io/graphql")?;
+    /// let client = Client::new("https://graphql.mainnet.sui.io/graphql")?;
     /// let digest = "ABC123..."; // transaction digest
     ///
     /// match client.get_transaction(digest).await? {

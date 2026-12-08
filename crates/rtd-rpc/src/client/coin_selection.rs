@@ -1,8 +1,8 @@
 use super::Client;
 use super::Result;
 use crate::field::FieldMaskUtil;
-use crate::proto::rtd::rpc::v2::ListOwnedObjectsRequest;
-use crate::proto::rtd::rpc::v2::Object;
+use crate::proto::sui::rpc::v2::ListOwnedObjectsRequest;
+use crate::proto::sui::rpc::v2::Object;
 use futures::StreamExt;
 use prost_types::FieldMask;
 use std::str::FromStr;

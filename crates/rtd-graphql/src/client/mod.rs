@@ -1,4 +1,4 @@
-//! GraphQL client for Rtd blockchain.
+//! GraphQL client for Sui blockchain.
 
 pub(crate) mod chain;
 pub(crate) mod checkpoints;
@@ -24,7 +24,7 @@ use crate::response::Response;
 /// server's SDK-type allowlist to be tracked verbatim.
 const CLIENT_SDK_TYPE_HEADER: HeaderName = HeaderName::from_static("client-sdk-type");
 
-/// GraphQL client for Rtd blockchain.
+/// GraphQL client for Sui blockchain.
 #[derive(Clone, Debug)]
 pub struct Client {
     endpoint: Url,
@@ -33,14 +33,14 @@ pub struct Client {
 }
 
 impl Client {
-    /// URL for the Rtd Foundation provided GraphQL service for mainnet.
-    pub const MAINNET: &str = "https://graphql.mainnet.rtd.io/graphql";
+    /// URL for the Sui Foundation provided GraphQL service for mainnet.
+    pub const MAINNET: &str = "https://graphql.mainnet.sui.io/graphql";
 
-    /// URL for the Rtd Foundation provided GraphQL service for testnet.
-    pub const TESTNET: &str = "https://graphql.testnet.rtd.io/graphql";
+    /// URL for the Sui Foundation provided GraphQL service for testnet.
+    pub const TESTNET: &str = "https://graphql.testnet.sui.io/graphql";
 
-    /// URL for the Rtd Foundation provided GraphQL service for devnet.
-    pub const DEVNET: &str = "https://graphql.devnet.rtd.io/graphql";
+    /// URL for the Sui Foundation provided GraphQL service for devnet.
+    pub const DEVNET: &str = "https://graphql.devnet.sui.io/graphql";
 
     /// Create a new GraphQL client with the given endpoint.
     ///

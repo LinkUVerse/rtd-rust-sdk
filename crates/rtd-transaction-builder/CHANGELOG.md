@@ -1,3 +1,8 @@
+# [0.5.0] - 2026-12-01
+
+## Changed
+- update rtd-sdk-types to 0.5.0 and rtd-rpc to 0.5.0
+
 # [0.4.0] - 2026-09-09
 
 ## Changed
@@ -29,7 +34,7 @@
   shortfall, the remainder is returned to the sender's address balance
   rather than destroyed
 
-[#238]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/238
+[#238]: https://github.com/MystenLabs/sui-rust-sdk/pull/238
 
 # [0.3.0] - 2026-03-23
 
@@ -41,8 +46,8 @@
 ## Changed
 - [#209] require `Sync` bound for `IntentResolver`
 
-[#209]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/209
-[#229]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/229
+[#209]: https://github.com/MystenLabs/sui-rust-sdk/pull/209
+[#229]: https://github.com/MystenLabs/sui-rust-sdk/pull/229
 
 # [0.2.2] - 2026-01-20
 
@@ -52,14 +57,14 @@
   optional for those users who only want to use this crate for ofline
   transaction construction.
 
-[`da176c95`]: https://github.com/linkuverse/rtd-rust-sdk/commit/da176c95
+[`da176c95`]: https://github.com/mystenlabs/sui-rust-sdk/commit/da176c95
 
 # [0.2.1] - 2026-01-07
 
 ## Fixed
 - [#188] deterministically order inputs in built transaction
 
-[#188]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/188
+[#188]: https://github.com/MystenLabs/sui-rust-sdk/pull/188
 
 # [0.2.0] - 2026-01-05
 
@@ -70,12 +75,12 @@
   in this crate are supported. This will allow us to iterate on the api till
   its safer and more ergonomic to use.
 
-[#183]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/183
+[#183]: https://github.com/MystenLabs/sui-rust-sdk/pull/183
 
-[0.4.0]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.4.0
-[0.3.2]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.3.2
-[0.3.1]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.3.1
-[0.3.0]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.3.0
-[0.2.2]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.2.2
-[0.2.1]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.2.1
-[0.2.0]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-transaction-builder-0.2.0
+[0.4.0]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.4.0
+[0.3.2]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.3.2
+[0.3.1]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.3.1
+[0.3.0]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.3.0
+[0.2.2]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.2.2
+[0.2.1]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.2.1
+[0.2.0]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-transaction-builder-0.2.0

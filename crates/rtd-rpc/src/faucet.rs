@@ -15,14 +15,14 @@ use rtd_sdk_types::Digest;
 type BoxError = Box<dyn std::error::Error + Send + Sync + 'static>;
 
 const POW_VERSION: u64 = 1;
-const POW_DOMAIN: &str = "rtd-faucet-pow/1";
+const POW_DOMAIN: &str = "sui-faucet-pow/1";
 const POW_ALGORITHM: &str = "argon2d";
 const POW_ARGON2_VERSION: u64 = 19;
 const POW_MEMORY_SIZE: u32 = 8192;
 const POW_ITERATIONS: u32 = 1;
 const POW_PARALLELISM: u32 = 1;
 const POW_HASH_LENGTH: usize = 32;
-const POW_SALT: &[u8] = b"rtd-faucet-pow-1";
+const POW_SALT: &[u8] = b"sui-faucet-pow-1";
 const MIN_DIFFICULTY: u64 = 2;
 const MAX_DIFFICULTY: u64 = 1 << 48;
 
@@ -43,9 +43,9 @@ pub struct FaucetClient {
 
 impl FaucetClient {
     /// URL for the testnet faucet.
-    pub const TESTNET: &str = "https://faucet.testnet.rtd.io";
+    pub const TESTNET: &str = "https://faucet.testnet.sui.io";
     /// URL for the devnet faucet.
-    pub const DEVNET: &str = "https://faucet.devnet.rtd.io";
+    pub const DEVNET: &str = "https://faucet.devnet.sui.io";
     /// URL for the local faucet.
     pub const LOCAL: &str = "http://localhost:9123";
 
@@ -770,14 +770,14 @@ mod tests {
         format!(
             r#"{{
                 "version": 1,
-                "domain": "rtd-faucet-pow/1",
+                "domain": "sui-faucet-pow/1",
                 "algorithm": "argon2d",
                 "argon2Version": 19,
                 "memorySize": 8192,
                 "iterations": 1,
                 "parallelism": 1,
                 "hashLength": 32,
-                "salt": "rtd-faucet-pow-1",
+                "salt": "sui-faucet-pow-1",
                 "network": "testnet",
                 "chainId": "chain-id",
                 "checkpointSeq": "42",

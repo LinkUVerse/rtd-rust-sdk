@@ -22,7 +22,7 @@ use std::time::Instant;
 use proto::ledger_service_server::LedgerService;
 use proto::ledger_service_server::LedgerServiceServer;
 use rtd_rpc::Client;
-use rtd_rpc::proto::rtd::rpc::v2 as proto;
+use rtd_rpc::proto::sui::rpc::v2 as proto;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpListener;

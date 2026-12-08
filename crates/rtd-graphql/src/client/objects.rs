@@ -47,7 +47,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($id: RtdAddress!) {
+            "query($id: SuiAddress!) {
                 object(address: $id) {
                     objectBcs
                 }
@@ -74,7 +74,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($id: RtdAddress!, $version: UInt53) {
+            "query($id: SuiAddress!, $version: UInt53) {
                 object(address: $id, version: $version) {
                     objectBcs
                 }
@@ -106,7 +106,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($id: RtdAddress!, $atCheckpoint: UInt53) {
+            "query($id: SuiAddress!, $atCheckpoint: UInt53) {
                 object(address: $id, atCheckpoint: $atCheckpoint) {
                     objectBcs
                 }
@@ -140,7 +140,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($id: RtdAddress!, $rootVersion: UInt53) {
+            "query($id: SuiAddress!, $rootVersion: UInt53) {
                 object(address: $id, rootVersion: $rootVersion) {
                     objectBcs
                 }
@@ -204,7 +204,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($owner: RtdAddress!, $after: String) {
+            "query($owner: SuiAddress!, $after: String) {
                 objects(filter: { owner: $owner }, after: $after) {
                     pageInfo {
                         hasNextPage
@@ -259,13 +259,13 @@ mod tests {
     use wiremock::matchers::method;
     use wiremock::matchers::path;
 
-    /// BCS-encoded RTD coin from rtd-sdk-types test fixtures, encoded as base64.
+    /// BCS-encoded SUI coin from rtd-sdk-types test fixtures, encoded as base64.
     fn test_object_bcs() -> String {
         use base64ct::Base64;
         use base64ct::Encoding;
 
-        // From rtd-sdk-types/src/object.rs test fixtures (RTD_COIN)
-        const RTD_COIN_BCS: &[u8] = &[
+        // From rtd-sdk-types/src/object.rs test fixtures (SUI_COIN)
+        const SUI_COIN_BCS: &[u8] = &[
             0, 1, 1, 32, 79, 43, 0, 0, 0, 0, 0, 40, 35, 95, 175, 213, 151, 87, 206, 190, 35, 131,
             79, 35, 254, 22, 15, 181, 40, 108, 28, 77, 68, 229, 107, 254, 191, 160, 196, 186, 42,
             2, 122, 53, 52, 133, 199, 58, 0, 0, 0, 0, 0, 79, 255, 208, 0, 85, 34, 190, 75, 192, 41,
@@ -274,7 +274,7 @@ mod tests {
             243, 102, 229, 253, 251, 137, 210, 101, 119, 173, 228, 51, 141, 20, 15, 85, 96, 19, 15,
             0, 0, 0, 0, 0,
         ];
-        Base64::encode_string(RTD_COIN_BCS)
+        Base64::encode_string(SUI_COIN_BCS)
     }
 
     #[tokio::test]

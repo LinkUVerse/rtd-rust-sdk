@@ -1,3 +1,10 @@
+# [0.5.0] - 2026-12-01
+
+## Changed
+- `graphql_query!` and the `Response` derive validate against the
+  refreshed testnet 1.81.0 schema, via rtd-graphql-macros 0.5.0
+- update rtd-sdk-types, rtd-rpc, and rtd-graphql-macros to 0.5.0
+
 # [0.4.0] - 2026-09-09
 
 ## Added
@@ -13,7 +20,7 @@
   unsuffixed integer literal may now need an annotation
 - update rtd-sdk-types, rtd-rpc, and rtd-graphql-macros to 0.4.0
 
-[#298]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/298
+[#298]: https://github.com/MystenLabs/sui-rust-sdk/pull/298
 
 # [0.3.1] - 2026-07-16
 
@@ -26,8 +33,8 @@
 - [#273] every request now sends a `client-sdk-type: rust` header for server
   metrics, overriding any caller-supplied value for that header
 
-[#244]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/244
-[#273]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/273
+[#244]: https://github.com/MystenLabs/sui-rust-sdk/pull/244
+[#273]: https://github.com/MystenLabs/sui-rust-sdk/pull/273
 
 # [0.3.0] - 2026-03-23
 
@@ -50,22 +57,22 @@ Initial published release.
 - [#222] backward pagination and additional object query methods
 - [#224] crate-level documentation and README
 
-[#191]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/191
-[#194]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/194
-[#195]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/195
-[#196]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/196
-[#197]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/197
-[#198]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/198
-[#199]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/199
-[#200]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/200
-[#205]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/205
-[#206]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/206
-[#207]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/207
-[#208]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/208
-[#217]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/217
-[#222]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/222
-[#224]: https://github.com/LinkUVerse/rtd-rust-sdk/pull/224
+[#191]: https://github.com/MystenLabs/sui-rust-sdk/pull/191
+[#194]: https://github.com/MystenLabs/sui-rust-sdk/pull/194
+[#195]: https://github.com/MystenLabs/sui-rust-sdk/pull/195
+[#196]: https://github.com/MystenLabs/sui-rust-sdk/pull/196
+[#197]: https://github.com/MystenLabs/sui-rust-sdk/pull/197
+[#198]: https://github.com/MystenLabs/sui-rust-sdk/pull/198
+[#199]: https://github.com/MystenLabs/sui-rust-sdk/pull/199
+[#200]: https://github.com/MystenLabs/sui-rust-sdk/pull/200
+[#205]: https://github.com/MystenLabs/sui-rust-sdk/pull/205
+[#206]: https://github.com/MystenLabs/sui-rust-sdk/pull/206
+[#207]: https://github.com/MystenLabs/sui-rust-sdk/pull/207
+[#208]: https://github.com/MystenLabs/sui-rust-sdk/pull/208
+[#217]: https://github.com/MystenLabs/sui-rust-sdk/pull/217
+[#222]: https://github.com/MystenLabs/sui-rust-sdk/pull/222
+[#224]: https://github.com/MystenLabs/sui-rust-sdk/pull/224
 
-[0.4.0]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-graphql-0.4.0
-[0.3.1]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-graphql-0.3.1
-[0.3.0]: https://github.com/linkuverse/rtd-rust-sdk/releases/tag/rtd-graphql-0.3.0
+[0.4.0]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-graphql-0.4.0
+[0.3.1]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-graphql-0.3.1
+[0.3.0]: https://github.com/mystenlabs/sui-rust-sdk/releases/tag/rtd-graphql-0.3.0

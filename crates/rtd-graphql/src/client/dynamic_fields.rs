@@ -197,7 +197,7 @@ impl Client {
                 json @include(if: $withJson)
                 bcs @include(if: $withBcs)
             }
-            query($parent: RtdAddress!, $cursor: String, $withJson: Boolean!, $withBcs: Boolean!) {
+            query($parent: SuiAddress!, $cursor: String, $withJson: Boolean!, $withBcs: Boolean!) {
                 object(address: $parent) {
                     dynamicFields(after: $cursor) {
                         nodes {
@@ -272,7 +272,7 @@ impl Client {
                 json @include(if: $withJson)
                 bcs @include(if: $withBcs)
             }
-            query($parent: RtdAddress!, $name: DynamicFieldName!, $withJson: Boolean!, $withBcs: Boolean!) {
+            query($parent: SuiAddress!, $name: DynamicFieldName!, $withJson: Boolean!, $withBcs: Boolean!) {
                 object(address: $parent) {
                     dynamicField(name: $name) {
                         name { ...MoveValueFields }
@@ -293,7 +293,7 @@ impl Client {
                 json @include(if: $withJson)
                 bcs @include(if: $withBcs)
             }
-            query($parent: RtdAddress!, $name: DynamicFieldName!, $withJson: Boolean!, $withBcs: Boolean!) {
+            query($parent: SuiAddress!, $name: DynamicFieldName!, $withJson: Boolean!, $withBcs: Boolean!) {
                 object(address: $parent) {
                     dynamicObjectField(name: $name) {
                         name { ...MoveValueFields }
@@ -397,7 +397,7 @@ mod tests {
                                     },
                                     "value": {
                                         "__typename": "MoveValue",
-                                        "type": { "repr": "0x2::coin::Coin<0x2::rtd::RTD>" },
+                                        "type": { "repr": "0x2::coin::Coin<0x2::sui::SUI>" },
                                         "json": { "balance": "1000" }
                                     }
                                 },
@@ -585,7 +585,7 @@ mod tests {
                                 "__typename": "MoveObject",
                                 "address": "0x0000000000000000000000000000000000000000000000000000000000000abc",
                                 "contents": {
-                                    "type": { "repr": "0x2::coin::Coin<0x2::rtd::RTD>" },
+                                    "type": { "repr": "0x2::coin::Coin<0x2::sui::SUI>" },
                                     "json": { "balance": "1000" }
                                 }
                             }
@@ -614,7 +614,7 @@ mod tests {
         };
         assert_eq!(
             obj.contents.type_tag,
-            "0x2::coin::Coin<0x2::rtd::RTD>".parse::<TypeTag>().unwrap()
+            "0x2::coin::Coin<0x2::sui::SUI>".parse::<TypeTag>().unwrap()
         );
     }
 

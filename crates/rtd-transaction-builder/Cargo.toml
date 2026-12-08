@@ -1,10 +1,10 @@
 [package]
 name = "rtd-transaction-builder"
-version = "0.4.0"
-authors = ["Brandon Williams <brandon@linkuverse.com>"]
+version = "0.5.0"
+authors = ["Brandon Williams <brandon@mystenlabs.com>"]
 license = "Apache-2.0"
 edition = "2024"
-description = "Transaction API for the Rust SDK for the Rtd Blockchain"
+description = "Transaction API for the Rust SDK for the Sui Blockchain"
 
 [package.metadata.docs.rs]
 # To build locally:
@@ -26,12 +26,12 @@ intents = ["dep:rtd-rpc", "dep:async-trait", "dep:futures"]
 [dependencies]
 bcs = "0.1.6"
 serde = { version = "1.0", features = ["derive"] }
-rtd-sdk-types = { version = "0.4.0", path = "../rtd-sdk-types", features = ["serde", "hash"] }
+rtd-sdk-types = { version = "0.5.0", path = "../rtd-sdk-types", features = ["serde", "hash"] }
 thiserror = "2.0"
 
 # Required for supporting intents and transaction resolution
 async-trait = { version = "0.1.89", optional = true }
-rtd-rpc = { version = "0.4.0", path = "../rtd-rpc", optional = true }
+rtd-rpc = { version = "0.5.0", path = "../rtd-rpc", optional = true }
 futures = { version = "0.3", optional = true }
 
 [lints.rust]

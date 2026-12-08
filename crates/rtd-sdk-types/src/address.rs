@@ -1,8 +1,8 @@
-/// Unique identifier for an Account on the Rtd blockchain.
+/// Unique identifier for an Account on the Sui blockchain.
 ///
 /// An `Address` is a 32-byte pseudonymous identifier used to uniquely identify an account and
-/// asset-ownership on the Rtd blockchain. Often, human-readable addresses are encoded in
-/// hexadecimal with a `0x` prefix. For example, this is a valid Rtd address:
+/// asset-ownership on the Sui blockchain. Often, human-readable addresses are encoded in
+/// hexadecimal with a `0x` prefix. For example, this is a valid Sui address:
 /// `0x02a212de6a9dfa3a69e22387acfbafbb1a9e591bd9d636e7895dcfc8de05f331`.
 ///
 /// ```

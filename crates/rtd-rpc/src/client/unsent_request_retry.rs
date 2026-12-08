@@ -61,7 +61,7 @@ const MAX_NOT_SENT_RETRIES: usize = 3;
 /// Sends each request on the channel, resending it when it fails before the
 /// server processed it.
 ///
-/// Request bodies are buffered so they can be resent. Every `rtd.rpc` RPC
+/// Request bodies are buffered so they can be resent. Every `sui.rpc` RPC
 /// sends a single request message, so no request is streamed.
 #[derive(Clone)]
 pub(super) struct UnsentRequestRetry {

@@ -12,8 +12,8 @@ use super::ZkLoginAuthenticator;
 
 /// A basic signature
 ///
-/// This enumeration defines the set of simple or basic signature schemes supported by Rtd. Most
-/// signature schemes supported by Rtd end up comprising of a at least one simple signature scheme.
+/// This enumeration defines the set of simple or basic signature schemes supported by Sui. Most
+/// signature schemes supported by Sui end up comprising of a at least one simple signature scheme.
 ///
 /// # BCS
 ///
@@ -28,7 +28,7 @@ use super::ZkLoginAuthenticator;
 /// ```
 ///
 /// Note: Due to historical reasons, signatures are serialized slightly different from the majority
-/// of the types in Rtd. In particular if a signature is ever embedded in another structure it
+/// of the types in Sui. In particular if a signature is ever embedded in another structure it
 /// generally is serialized as `bytes` meaning it has a length prefix that defines the length of
 /// the completely serialized signature.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -369,7 +369,7 @@ impl<'de> serde::Deserialize<'de> for SimpleSignature {
     }
 }
 
-/// Flag use to disambiguate the signature schemes supported by Rtd.
+/// Flag use to disambiguate the signature schemes supported by Sui.
 ///
 /// # BCS
 ///
@@ -505,7 +505,7 @@ impl std::fmt::Display for InvalidSignatureScheme {
 /// ```
 ///
 /// Note: Due to historical reasons, signatures are serialized slightly different from the majority
-/// of the types in Rtd. In particular if a signature is ever embedded in another structure it
+/// of the types in Sui. In particular if a signature is ever embedded in another structure it
 /// generally is serialized as `bytes` meaning it has a length prefix that defines the length of
 /// the completely serialized signature.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -781,8 +781,8 @@ mod serialization {
 
         #[test]
         fn mldsa65_fixture() {
-            // Signed by Rtd's signer over personal message "hello", seed
-            // [2; 32]; the address is Rtd's golden for that seed.
+            // Signed by Sui's signer over personal message "hello", seed
+            // [2; 32]; the address is Sui's golden for that seed.
             const SIGNATURE: &str = include_str!("fixtures/mldsa65-personal-message-signature");
             let signature = UserSignature::from_base64(SIGNATURE.trim()).unwrap();
             let UserSignature::Simple(simple @ SimpleSignature::MlDsa65 { .. }) = &signature else {
@@ -922,7 +922,7 @@ mod serialization {
         #[test]
         fn passkey_fixtures() {
             const FIXTURES: &[&str] = &[
-                "lgIGJUmWDeWIDoxodDQXD2R2YFuP5K65ooYyx5lc87qDHZdjHQAAAACKAXsidHlwZSI6IndlYmF1dGhuLmdldCIsImNoYWxsZW5nZSI6IkFBQUF0X21qRTDxdmJWcFlNNldWNllfb2l4Nko4YU5fOXNiOFNLRmJ1a0JmaVF3Iiwib3JpZ2luIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfWICmOyQv1fJ+inKD0C/sxKtxyFKl9aoBign6p9Ih3iA2ahDVg2CPZqUOlEhur2S2GbIZjbn6TbgWtbXXg8SjLkL7wM9Fw4JO0AKLdnLC1nhQguHBX5K6Hv2ta1sqoOqEFDDEw==",
+                "lgIGJUmWDeWIDoxodDQXD2R2YFuP5K65ooYyx5lc87qDHZdjHQAAAACKAXsidHlwZSI6IndlYmF1dGhuLmdldCIsImNoYWxsZW5nZSI6IkFBQUF0X21qSUIxdmJWcFlNNldWNllfb2l4Nko4YU5fOXNiOFNLRmJ1a0JmaVF3Iiwib3JpZ2luIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfWICmOyQv1fJ+inKD0C/sxKtxyFKl9aoBign6p9Ih3iA2ahDVg2CPZqUOlEhur2S2GbIZjbn6TbgWtbXXg8SjLkL7wM9Fw4JO0AKLdnLC1nhQguHBX5K6Hv2ta1sqoOqEFDDEw==",
             ];
 
             for fixture in FIXTURES {

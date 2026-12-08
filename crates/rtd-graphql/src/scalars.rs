@@ -1,16 +1,16 @@
-//! GraphQL scalar types for Rtd.
+//! GraphQL scalar types for Sui.
 
 use std::borrow::Cow;
 
 use serde::Deserialize;
 
-/// `RtdAddress` scalar in Rtd GraphQL schema. 32-byte hex-encoded address with `0x` prefix.
+/// `SuiAddress` scalar in Sui GraphQL schema. 32-byte hex-encoded address with `0x` prefix.
 pub use rtd_sdk_types::Address;
 
-/// Useful for digest fields (Base58 string). Not a scalar in Rtd GraphQL schema.
+/// Useful for digest fields (Base58 string). Not a scalar in Sui GraphQL schema.
 pub use rtd_sdk_types::Digest;
 
-/// `BigInt` scalar in Rtd GraphQL schema.
+/// `BigInt` scalar in Sui GraphQL schema.
 ///
 /// Represented as a string because JSON numbers cannot reliably represent large integers.
 /// The underlying type defaults to `u64` and can be any signed or unsigned primitive integer
@@ -50,7 +50,7 @@ mod sealed {
     impl Numeric for rtd_sdk_types::U256 {}
 }
 
-/// `DateTime` scalar in Rtd GraphQL schema.
+/// `DateTime` scalar in Sui GraphQL schema.
 /// ISO-8601 Date and Time in UTC.
 pub type DateTime = chrono::DateTime<chrono::Utc>;
 

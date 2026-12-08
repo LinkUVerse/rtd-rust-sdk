@@ -6,12 +6,12 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
-use rtd_crypto::RtdSigner;
+use rtd_crypto::SuiSigner;
 use rtd_crypto::ed25519::Ed25519PrivateKey;
 use rtd_rpc::Client;
 use rtd_rpc::field::FieldMask;
 use rtd_rpc::field::FieldMaskUtil;
-use rtd_rpc::proto::rtd::rpc::v2::ExecuteTransactionRequest;
+use rtd_rpc::proto::sui::rpc::v2::ExecuteTransactionRequest;
 use rtd_sdk_types::Address;
 use rtd_sdk_types::Digest;
 use rtd_sdk_types::Identifier;
@@ -29,15 +29,15 @@ const DEFAULT_EPOCH_DURATION_MS: u64 = 60_000;
 const NETWORK_STARTUP_TIMEOUT_SECS: u64 = 30;
 const NETWORK_STARTUP_POLL_INTERVAL_SECS: u64 = 1;
 
-fn rtd_binary() -> &'static Path {
-    static RTD_BINARY: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+fn sui_binary() -> &'static Path {
+    static SUI_BINARY: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-    RTD_BINARY
+    SUI_BINARY
         .get_or_init(|| {
-            if let Ok(path) = std::env::var("RTD_BINARY") {
+            if let Ok(path) = std::env::var("SUI_BINARY") {
                 return PathBuf::from(path);
             }
-            if let Ok(output) = Command::new("which").arg("rtd").output()
+            if let Ok(output) = Command::new("which").arg("sui").output()
                 && output.status.success()
             {
                 let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
@@ -45,7 +45,7 @@ fn rtd_binary() -> &'static Path {
                     return PathBuf::from(path);
                 }
             }
-            panic!("rtd binary not found. Please install rtd or set RTD_BINARY env var")
+            panic!("sui binary not found. Please install sui or set SUI_BINARY env var")
         })
         .as_path()
 }
@@ -55,7 +55,7 @@ async fn wait_for_ready(client: &mut Client) -> Result<()> {
     for _ in 0..NETWORK_STARTUP_TIMEOUT_SECS {
         if let Ok(resp) = client
             .ledger_client()
-            .get_service_info(rtd_rpc::proto::rtd::rpc::v2::GetServiceInfoRequest::default())
+            .get_service_info(rtd_rpc::proto::sui::rpc::v2::GetServiceInfoRequest::default())
             .await
             && resp.into_inner().checkpoint_height() > 5
         {
@@ -69,9 +69,9 @@ async fn wait_for_ready(client: &mut Client) -> Result<()> {
     )
 }
 
-/// Handle for a Rtd network running via pre-compiled binary
-pub struct RtdNetworkHandle {
-    /// Child process running rtd
+/// Handle for a Sui network running via pre-compiled binary
+pub struct SuiNetworkHandle {
+    /// Child process running sui
     process: Child,
 
     /// Temporary directory for config (auto-cleanup on drop)
@@ -89,31 +89,31 @@ pub struct RtdNetworkHandle {
     pub user_keys: Vec<Ed25519PrivateKey>,
 }
 
-impl Drop for RtdNetworkHandle {
+impl Drop for SuiNetworkHandle {
     fn drop(&mut self) {
         let _ = self.process.kill();
     }
 }
 
-pub struct RtdNetworkBuilder {
+pub struct SuiNetworkBuilder {
     // pub dir: Option<PathBuf>,
     pub num_validators: usize,
     pub epoch_duration_ms: u64,
-    pub rtd_binary_path: Option<PathBuf>, // Optional custom binary
+    pub sui_binary_path: Option<PathBuf>, // Optional custom binary
 }
 
-impl Default for RtdNetworkBuilder {
+impl Default for SuiNetworkBuilder {
     fn default() -> Self {
         Self {
             num_validators: DEFAULT_NUM_VALIDATORS,
             epoch_duration_ms: DEFAULT_EPOCH_DURATION_MS,
-            rtd_binary_path: None,
+            sui_binary_path: None,
             // dir: None,
         }
     }
 }
 
-impl RtdNetworkBuilder {
+impl SuiNetworkBuilder {
     pub fn with_num_validators(mut self, n: usize) -> Self {
         self.num_validators = n;
         self
@@ -125,7 +125,7 @@ impl RtdNetworkBuilder {
     }
 
     pub fn with_binary(mut self, path: PathBuf) -> Self {
-        self.rtd_binary_path = Some(path);
+        self.sui_binary_path = Some(path);
         self
     }
 
@@ -134,7 +134,7 @@ impl RtdNetworkBuilder {
     //     self
     // }
 
-    pub async fn build(self) -> Result<RtdNetworkHandle> {
+    pub async fn build(self) -> Result<SuiNetworkHandle> {
         let dir = TempDir::new()?;
         self.generate_genesis(dir.path())?;
         let (validator_keys, user_keys) = load_keys(dir.path())?;
@@ -146,7 +146,7 @@ impl RtdNetworkBuilder {
 
         let mut client = rtd_rpc::Client::new(&rpc_url)?;
         wait_for_ready(&mut client).await?;
-        let mut rtd = RtdNetworkHandle {
+        let mut sui = SuiNetworkHandle {
             process,
             dir,
             rpc_url,
@@ -157,24 +157,24 @@ impl RtdNetworkBuilder {
             user_keys,
         };
 
-        // Make sure RtdSystemState has been upgraded to v2
-        rtd.upgrade_rtd_system_state().await?;
+        // Make sure SuiSystemState has been upgraded to v2
+        sui.upgrade_sui_system_state().await?;
 
         // Make sure validator accounts are funded
-        let fund_requests = rtd
+        let fund_requests = sui
             .validator_keys
             .keys()
-            // give each validator 1M RTD
+            // give each validator 1M SUI
             .map(|address| (*address, 1_000_000 * 1_000_000_000))
             .collect::<Vec<_>>();
-        rtd.fund(&fund_requests).await?;
+        sui.fund(&fund_requests).await?;
 
-        Ok(rtd)
+        Ok(sui)
     }
 
     fn generate_genesis(&self, dir: &Path) -> Result<()> {
         std::fs::create_dir_all(dir)?;
-        let mut cmd = Command::new(rtd_binary());
+        let mut cmd = Command::new(sui_binary());
         cmd.arg("genesis")
             .arg("--working-dir")
             .arg(dir)
@@ -196,7 +196,7 @@ impl RtdNetworkBuilder {
         let stderr_name = dir.join("out.stderr");
         let stderr = std::fs::File::create(stderr_name)?;
 
-        let mut cmd = Command::new(rtd_binary());
+        let mut cmd = Command::new(sui_binary());
 
         cmd.arg("start")
             .arg("--network.config")
@@ -206,7 +206,7 @@ impl RtdNetworkBuilder {
             .stdout(stdout)
             .stderr(stderr)
             .spawn()
-            .map_err(|e| anyhow!("Failed to run `rtd start`: {e}"))
+            .map_err(|e| anyhow!("Failed to run `sui start`: {e}"))
     }
 }
 
@@ -274,7 +274,7 @@ fn load_keys(dir: &Path) -> Result<(BTreeMap<Address, Ed25519PrivateKey>, Vec<Ed
     Ok((validator_keys, user_keys))
 }
 
-impl RtdNetworkHandle {
+impl SuiNetworkHandle {
     pub async fn fund(&mut self, requests: &[(Address, u64)]) -> Result<()> {
         let private_key = self.user_keys.first().unwrap();
         let sender = private_key.public_key().derive_address();
@@ -284,7 +284,7 @@ impl RtdNetworkHandle {
 
         for (address, amount) in requests {
             let recipient = builder.pure(address);
-            let coin = builder.intent(CoinWithBalance::rtd(*amount));
+            let coin = builder.intent(CoinWithBalance::sui(*amount));
             builder.transfer_objects(vec![coin], recipient);
         }
 
@@ -310,20 +310,20 @@ impl RtdNetworkHandle {
         Ok(())
     }
 
-    async fn upgrade_rtd_system_state(&mut self) -> Result<()> {
+    async fn upgrade_sui_system_state(&mut self) -> Result<()> {
         let private_key = self.user_keys.first().unwrap();
         let sender = private_key.public_key().derive_address();
 
         let mut builder = TransactionBuilder::new();
         builder.set_sender(sender);
-        let rtd_system = builder.object(ObjectInput::new(Address::from_static("0x5")));
+        let sui_system = builder.object(ObjectInput::new(Address::from_static("0x5")));
         builder.move_call(
             Function::new(
                 Address::from_static("0x3"),
-                Identifier::from_static("rtd_system"),
+                Identifier::from_static("sui_system"),
                 Identifier::from_static("active_validator_addresses"),
             ),
-            vec![rtd_system],
+            vec![sui_system],
         );
 
         let transaction = builder.build(&mut self.client).await?;
@@ -343,12 +343,12 @@ impl RtdNetworkHandle {
 
         assert!(
             response.transaction().effects().status().success(),
-            "upgrade_rtd_system_state failed"
+            "upgrade_sui_system_state failed"
         );
         Ok(())
     }
 
-    /// Deposit RTD into the recipient's Address Balance using `0x2::coin::send_funds`.
+    /// Deposit SUI into the recipient's Address Balance using `0x2::coin::send_funds`.
     pub async fn deposit_to_address_balance(
         &mut self,
         recipient: Address,
@@ -360,7 +360,7 @@ impl RtdNetworkHandle {
         let mut builder = TransactionBuilder::new();
         builder.set_sender(sender);
 
-        let coin = builder.intent(CoinWithBalance::rtd(amount));
+        let coin = builder.intent(CoinWithBalance::sui(amount));
         let recipient_arg = builder.pure(&recipient);
         builder.move_call(
             Function::new(
@@ -368,7 +368,7 @@ impl RtdNetworkHandle {
                 Identifier::from_static("coin"),
                 Identifier::from_static("send_funds"),
             )
-            .with_type_args(vec![rtd_sdk_types::StructTag::rtd().into()]),
+            .with_type_args(vec![rtd_sdk_types::StructTag::sui().into()]),
             vec![coin, recipient_arg],
         );
 
@@ -403,7 +403,7 @@ impl RtdNetworkHandle {
         }
         let client_config = self.dir.path().join("client.yaml");
 
-        let mut cmd = Command::new(rtd_binary());
+        let mut cmd = Command::new(sui_binary());
         cmd.arg("move")
             .arg("--client.config")
             .arg(client_config)
@@ -478,16 +478,16 @@ mod tests {
     use futures::stream::StreamExt;
     use rtd_rpc::field::FieldMask;
     use rtd_rpc::field::FieldMaskUtil;
-    use rtd_rpc::proto::rtd::rpc::v2::SubscribeCheckpointsRequest;
+    use rtd_rpc::proto::sui::rpc::v2::SubscribeCheckpointsRequest;
 
     use super::*;
 
     #[tokio::test]
     async fn it_works() -> Result<(), anyhow::Error> {
-        let mut rtd = RtdNetworkBuilder::default().build().await?;
+        let mut sui = SuiNetworkBuilder::default().build().await?;
 
         // stream ~10 checkpoints to make sure things work
-        let mut stream = rtd
+        let mut stream = sui
             .client
             .subscription_client()
             .subscribe_checkpoints(

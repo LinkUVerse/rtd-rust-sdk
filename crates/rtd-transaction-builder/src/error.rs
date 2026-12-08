@@ -1,4 +1,4 @@
-// Copyright (c) LinkU Labs, Inc.
+// Copyright (c) Mysten Labs, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
 use rtd_sdk_types::Address;
@@ -41,17 +41,17 @@ pub enum Error {
 #[cfg_attr(doc_cfg, doc(cfg(feature = "intents")))]
 pub struct SimulationFailure {
     /// The execution error returned by the simulate response.
-    error: rtd_rpc::proto::rtd::rpc::v2::ExecutionError,
+    error: rtd_rpc::proto::sui::rpc::v2::ExecutionError,
 }
 
 #[cfg(feature = "intents")]
 impl SimulationFailure {
-    pub(crate) fn new(error: rtd_rpc::proto::rtd::rpc::v2::ExecutionError) -> Self {
+    pub(crate) fn new(error: rtd_rpc::proto::sui::rpc::v2::ExecutionError) -> Self {
         Self { error }
     }
 
     /// Returns the underlying execution error.
-    pub fn execution_error(&self) -> &rtd_rpc::proto::rtd::rpc::v2::ExecutionError {
+    pub fn execution_error(&self) -> &rtd_rpc::proto::sui::rpc::v2::ExecutionError {
         &self.error
     }
 
@@ -68,14 +68,14 @@ impl SimulationFailure {
     /// Returns the error kind, if available.
     pub fn kind(
         &self,
-    ) -> Option<rtd_rpc::proto::rtd::rpc::v2::execution_error::ExecutionErrorKind> {
+    ) -> Option<rtd_rpc::proto::sui::rpc::v2::execution_error::ExecutionErrorKind> {
         self.error.kind.and_then(|k| {
-            rtd_rpc::proto::rtd::rpc::v2::execution_error::ExecutionErrorKind::try_from(k).ok()
+            rtd_rpc::proto::sui::rpc::v2::execution_error::ExecutionErrorKind::try_from(k).ok()
         })
     }
 
     /// Returns the Move abort details, if this was a `MoveAbort` error.
-    pub fn move_abort(&self) -> Option<&rtd_rpc::proto::rtd::rpc::v2::MoveAbort> {
+    pub fn move_abort(&self) -> Option<&rtd_rpc::proto::sui::rpc::v2::MoveAbort> {
         self.error.abort_opt()
     }
 
@@ -83,7 +83,7 @@ impl SimulationFailure {
     ///
     /// Clever errors provide structured information about Move abort
     /// codes, including the error constant name, type, and value.
-    pub fn clever_error(&self) -> Option<&rtd_rpc::proto::rtd::rpc::v2::CleverError> {
+    pub fn clever_error(&self) -> Option<&rtd_rpc::proto::sui::rpc::v2::CleverError> {
         self.error.abort_opt()?.clever_error.as_ref()
     }
 }
@@ -121,7 +121,7 @@ impl std::fmt::Display for SimulationFailure {
                 && let Some(name) = clever.constant_name.as_deref()
             {
                 write!(f, " [{name}")?;
-                if let Some(rtd_rpc::proto::rtd::rpc::v2::clever_error::Value::Rendered(v)) =
+                if let Some(rtd_rpc::proto::sui::rpc::v2::clever_error::Value::Rendered(v)) =
                     &clever.value
                 {
                     write!(f, " = {v}")?;

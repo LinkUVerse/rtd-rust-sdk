@@ -17,7 +17,7 @@ use rtd_sdk_types::TypeTag;
 /// call [`try_build`](Self::try_build) for offline building, or [`build`](Self::build) (with
 /// the `intents` feature) to resolve intents and gas via an RPC client.
 ///
-/// [ptb]: https://docs.rtd.io/concepts/transactions/prog-txn-blocks
+/// [ptb]: https://docs.sui.io/concepts/transactions/prog-txn-blocks
 ///
 /// # Example
 ///
@@ -439,7 +439,7 @@ impl TransactionBuilder {
     ///         Identifier::from_static("coin"),
     ///         Identifier::from_static("zero"),
     ///     )
-    ///     .with_type_args(vec!["0x2::rtd::RTD".parse().unwrap()]),
+    ///     .with_type_args(vec!["0x2::sui::SUI".parse().unwrap()]),
     ///     vec![],
     /// );
     /// ```
@@ -594,7 +594,7 @@ impl TransactionBuilder {
     /// use rtd_transaction_builder::intent::Coin;
     ///
     /// let mut tx = TransactionBuilder::new();
-    /// let coin = tx.intent(Coin::rtd(1_000_000_000));
+    /// let coin = tx.intent(Coin::sui(1_000_000_000));
     /// // `coin` can be passed to subsequent commands
     /// ```
     #[cfg(feature = "intents")]
@@ -614,7 +614,7 @@ impl TransactionBuilder {
     /// use rtd_transaction_builder::TransactionBuilder;
     ///
     /// let mut tx = TransactionBuilder::new();
-    /// let coin = tx.coin(StructTag::rtd(), 1_000_000_000);
+    /// let coin = tx.coin(StructTag::sui(), 1_000_000_000);
     /// ```
     #[cfg(feature = "intents")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "intents")))]
@@ -632,7 +632,7 @@ impl TransactionBuilder {
     /// use rtd_transaction_builder::TransactionBuilder;
     ///
     /// let mut tx = TransactionBuilder::new();
-    /// let bal = tx.balance(StructTag::rtd(), 1_000_000_000);
+    /// let bal = tx.balance(StructTag::sui(), 1_000_000_000);
     /// ```
     #[cfg(feature = "intents")]
     #[cfg_attr(doc_cfg, doc(cfg(feature = "intents")))]
@@ -774,10 +774,10 @@ impl TransactionBuilder {
     pub async fn build(mut self, client: &mut rtd_rpc::Client) -> Result<Transaction, Error> {
         use rtd_rpc::field::FieldMask;
         use rtd_rpc::field::FieldMaskUtil;
-        use rtd_rpc::proto::rtd::rpc::v2::Input;
-        use rtd_rpc::proto::rtd::rpc::v2::SimulateTransactionRequest;
-        use rtd_rpc::proto::rtd::rpc::v2::SimulateTransactionResponse;
-        use rtd_rpc::proto::rtd::rpc::v2::input::InputKind;
+        use rtd_rpc::proto::sui::rpc::v2::Input;
+        use rtd_rpc::proto::sui::rpc::v2::SimulateTransactionRequest;
+        use rtd_rpc::proto::sui::rpc::v2::SimulateTransactionResponse;
+        use rtd_rpc::proto::sui::rpc::v2::input::InputKind;
 
         let Some(sender) = self.sender else {
             return Err(Error::MissingSender);
@@ -1550,11 +1550,11 @@ impl ObjectInput {
     }
 
     #[cfg(feature = "intents")]
-    fn to_input_proto(&self) -> rtd_rpc::proto::rtd::rpc::v2::Input {
-        use rtd_rpc::proto::rtd::rpc::v2::input::InputKind;
+    fn to_input_proto(&self) -> rtd_rpc::proto::sui::rpc::v2::Input {
+        use rtd_rpc::proto::sui::rpc::v2::input::InputKind;
 
         let mut input =
-            rtd_rpc::proto::rtd::rpc::v2::Input::default().with_object_id(self.object_id);
+            rtd_rpc::proto::sui::rpc::v2::Input::default().with_object_id(self.object_id);
         match &self.kind {
             Some(ObjectKind::Shared) => input.set_kind(InputKind::Shared),
             Some(ObjectKind::Receiving) => input.set_kind(InputKind::Receiving),
@@ -1580,13 +1580,13 @@ impl ObjectInput {
     #[cfg(feature = "intents")]
     fn try_into_object_reference_proto(
         &self,
-    ) -> Result<rtd_rpc::proto::rtd::rpc::v2::ObjectReference, Error> {
+    ) -> Result<rtd_rpc::proto::sui::rpc::v2::ObjectReference, Error> {
         if !matches!(self.kind, Some(ObjectKind::ImmutableOrOwned) | None) {
             return Err(Error::WrongGasObject);
         }
 
         let mut input =
-            rtd_rpc::proto::rtd::rpc::v2::ObjectReference::default().with_object_id(self.object_id);
+            rtd_rpc::proto::sui::rpc::v2::ObjectReference::default().with_object_id(self.object_id);
         if let Some(version) = self.version {
             input.set_version(version);
         }
@@ -1598,9 +1598,9 @@ impl ObjectInput {
 
     #[cfg(feature = "intents")]
     pub(crate) fn try_from_object_proto(
-        object: &rtd_rpc::proto::rtd::rpc::v2::Object,
+        object: &rtd_rpc::proto::sui::rpc::v2::Object,
     ) -> Result<Self, Error> {
-        use rtd_rpc::proto::rtd::rpc::v2::owner::OwnerKind;
+        use rtd_rpc::proto::sui::rpc::v2::owner::OwnerKind;
 
         let input = Self::new(
             object
@@ -1644,7 +1644,7 @@ impl ObjectInput {
 ///     Identifier::from_static("coin"),
 ///     Identifier::from_static("zero"),
 /// )
-/// .with_type_args(vec!["0x2::rtd::RTD".parse().unwrap()]);
+/// .with_type_args(vec!["0x2::sui::SUI".parse().unwrap()]);
 /// ```
 pub struct Function {
     /// The package that contains the module with the function.
@@ -1692,7 +1692,7 @@ impl Function {
     ///     Identifier::from_static("coin"),
     ///     Identifier::from_static("zero"),
     /// )
-    /// .with_type_args(vec!["0x2::rtd::RTD".parse().unwrap()]);
+    /// .with_type_args(vec!["0x2::sui::SUI".parse().unwrap()]);
     /// ```
     pub fn with_type_args(self, type_args: Vec<TypeTag>) -> Self {
         Self { type_args, ..self }
@@ -1751,7 +1751,7 @@ mod tests {
     fn test_split_transfer() {
         let mut tx = TransactionBuilder::new();
 
-        // transfer 1 RTD from Gas coin
+        // transfer 1 SUI from Gas coin
         let amount = tx.pure(&1_000_000_000u64);
         let gas = tx.gas();
         let result = tx.split_coins(gas, vec![amount; 5]);

@@ -64,7 +64,7 @@ pub(super) const DEFAULT_BODY_IDLE_TIMEOUT: Duration = Duration::from_secs(30);
 /// ```
 /// use std::time::Duration;
 /// use rtd_rpc::client::BodyIdleTimeout;
-/// use rtd_rpc::proto::rtd::rpc::v2::SubscribeCheckpointsRequest;
+/// use rtd_rpc::proto::sui::rpc::v2::SubscribeCheckpointsRequest;
 ///
 /// let mut request = tonic::Request::new(SubscribeCheckpointsRequest::default());
 /// request

@@ -1,6 +1,6 @@
 //! The `graphql_query!` function-style macro: compile-time validation and
 //! canonical formatting of GraphQL queries and mutations against the embedded
-//! Rtd schema.
+//! Sui schema.
 //!
 //! Parsing, validation, and printing are delegated to Bluejay. On success, the
 //! macro emits a `&'static str` literal containing the canonically formatted
@@ -39,7 +39,7 @@ use syn::punctuated::Punctuated;
 /// Diagnostic label for the embedded SDL. Bluejay embeds this string into
 /// formatted schema errors; it does not open any file. The actual SDL bytes
 /// come from [`crate::schema::SCHEMA_SDL`].
-const SCHEMA_DIAGNOSTIC_LABEL: &str = "<rtd schema>";
+const SCHEMA_DIAGNOSTIC_LABEL: &str = "<sui schema>";
 
 /// The parsed `SCHEMA_SDL` document.
 ///
@@ -53,7 +53,7 @@ static SCHEMA_DOCUMENT: LazyLock<Result<DefinitionDocument<'static>, String>> =
             .map_err(|errors| format_schema_errors("parse", errors))
     });
 
-/// The resolved and validated Rtd schema used to type-check incoming queries.
+/// The resolved and validated Sui schema used to type-check incoming queries.
 static VALIDATED_SCHEMA: LazyLock<Result<SchemaDefinition<'static>, String>> =
     LazyLock::new(|| {
         let document = SCHEMA_DOCUMENT.as_ref().map_err(Clone::clone)?;
@@ -214,7 +214,7 @@ where
         errors,
     );
 
-    format!("Failed to {action} Rtd GraphQL schema:\n{formatted}")
+    format!("Failed to {action} Sui GraphQL schema:\n{formatted}")
 }
 
 /// Interpret `path` as a path relative to the source file containing the macro invocation.

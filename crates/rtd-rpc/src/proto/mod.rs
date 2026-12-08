@@ -2,10 +2,10 @@
 #![allow(clippy::doc_overindented_list_items)]
 
 use google::rpc::bad_request::FieldViolation;
-use rtd::rpc::v2::ErrorReason;
+use sui::rpc::v2::ErrorReason;
 
 pub mod google;
-pub mod rtd;
+pub mod sui;
 
 type BoxError = Box<dyn std::error::Error + Send + Sync + 'static>;
 

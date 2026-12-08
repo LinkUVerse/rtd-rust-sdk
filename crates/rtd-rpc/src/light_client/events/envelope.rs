@@ -7,7 +7,7 @@ use rtd_sdk_types::Event;
 use crate::field::FieldMask;
 use crate::field::FieldMaskUtil;
 use crate::proto::TryFromProtoError;
-use crate::proto::rtd::rpc::v2::Event as ProtoEvent;
+use crate::proto::sui::rpc::v2::Event as ProtoEvent;
 
 /// A single authenticated event paired with the positional metadata a
 /// verifier needs to reconstruct its `EventCommitment` leaf.

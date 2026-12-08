@@ -6,8 +6,8 @@ use graphql_parser::schema::TypeDefinition;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-/// The embedded Rtd GraphQL schema.
-pub(crate) const SCHEMA_SDL: &str = include_str!("../schema/rtd.graphql");
+/// The embedded Sui GraphQL schema.
+pub(crate) const SCHEMA_SDL: &str = include_str!("../schema/sui.graphql");
 
 /// Parsed and indexed schema, cached for reuse across macro invocations.
 static SCHEMA: LazyLock<Result<Schema, String>> =
@@ -37,7 +37,7 @@ pub struct FieldInfo {
 }
 
 impl Schema {
-    /// Load the embedded Rtd GraphQL schema.
+    /// Load the embedded Sui GraphQL schema.
     ///
     /// Returns an `Arc<Schema>` for cheap sharing without deep copying.
     pub fn load() -> Result<&'static Schema, syn::Error> {
@@ -193,7 +193,7 @@ mod tests {
         // Standard GraphQL root types
         assert!(schema.has_type("Query"));
         assert!(schema.has_type("Mutation"));
-        // Common Rtd types
+        // Common Sui types
         assert!(schema.has_type("Object"));
         assert!(schema.has_type("DynamicField"));
         assert!(schema.has_type("MoveObject"));

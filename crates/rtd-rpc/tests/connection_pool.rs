@@ -32,7 +32,7 @@ use proto::ledger_service_server::LedgerServiceServer;
 use proto::subscription_service_server::SubscriptionService;
 use proto::subscription_service_server::SubscriptionServiceServer;
 use rtd_rpc::Client;
-use rtd_rpc::proto::rtd::rpc::v2 as proto;
+use rtd_rpc::proto::sui::rpc::v2 as proto;
 
 /// Requests seen per client connection, keyed by the client's source port.
 type PerConnection = Arc<Mutex<BTreeMap<u16, usize>>>;

@@ -34,7 +34,7 @@ pub type ProtocolVersion = u64;
 #[non_exhaustive]
 pub enum CheckpointCommitment {
     /// An Elliptic Curve Multiset Hash attesting to the set of Objects that comprise the live
-    /// state of the Rtd blockchain.
+    /// state of the Sui blockchain.
     EcmhLiveObjectSet { digest: Digest },
 
     /// Digest of the checkpoint artifacts.
@@ -71,10 +71,10 @@ pub struct EndOfEpochData {
     pub epoch_commitments: Vec<CheckpointCommitment>,
 }
 
-/// A header for a Checkpoint on the Rtd blockchain.
+/// A header for a Checkpoint on the Sui blockchain.
 ///
-/// On the Rtd network, checkpoints define the history of the blockchain. They are quite similar to
-/// the concept of blocks used by other blockchains like Bitcoin or Ethereum. The Rtd blockchain,
+/// On the Sui network, checkpoints define the history of the blockchain. They are quite similar to
+/// the concept of blocks used by other blockchains like Bitcoin or Ethereum. The Sui blockchain,
 /// however, forms checkpoints after transaction execution has already happened to provide a
 /// certified history of the chain, instead of being formed before execution.
 ///

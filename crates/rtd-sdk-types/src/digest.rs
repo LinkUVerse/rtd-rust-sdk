@@ -8,7 +8,7 @@
 /// digest = %x20 32OCTET
 /// ```
 ///
-/// Due to historical reasons, even though a `Digest` has a fixed-length of 32, Rtd's binary
+/// Due to historical reasons, even though a `Digest` has a fixed-length of 32, Sui's binary
 /// representation of a `Digest` is prefixed with its length meaning its serialized binary form (in
 /// bcs) is 33 bytes long vs a more compact 32 bytes.
 #[derive(Clone, Copy, Default, Hash, PartialEq, Eq, PartialOrd, Ord)]
@@ -173,7 +173,7 @@ impl std::fmt::LowerHex for Digest {
     }
 }
 
-// Unfortunately rtd's binary representation of digests is prefixed with its length meaning its
+// Unfortunately sui's binary representation of digests is prefixed with its length meaning its
 // serialized binary form is 33 bytes long (in bcs) vs a more compact 32 bytes.
 #[cfg(feature = "serde")]
 type DigestSerialization =

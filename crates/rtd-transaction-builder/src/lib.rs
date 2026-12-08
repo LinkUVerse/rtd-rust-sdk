@@ -1,13 +1,13 @@
-// Copyright (c) LinkU Labs, Inc.
+// Copyright (c) Mysten Labs, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-//! Transaction building API for the [Rtd] blockchain.
+//! Transaction building API for the [Sui] blockchain.
 //!
 //! This crate provides [`TransactionBuilder`], for constructing user transactions or PTBs
 //! (programmable transaction blocks). Inputs and commands are added incrementally, and the builder
 //! resolves them into a finalized [`Transaction`](rtd_sdk_types::Transaction).
 //!
-//! [Rtd]: https://rtd.io
+//! [Sui]: https://sui.io
 //!
 //! # Feature flags
 //!
@@ -17,7 +17,7 @@
 //!
 //! # Example
 //!
-//! Build a simple RTD transfer transaction offline using [`TransactionBuilder::try_build`]:
+//! Build a simple SUI transfer transaction offline using [`TransactionBuilder::try_build`]:
 //!
 //! ```
 //! use rtd_sdk_types::Address;
@@ -27,7 +27,7 @@
 //!
 //! let mut tx = TransactionBuilder::new();
 //!
-//! // Split 1 RTD from the gas coin
+//! // Split 1 SUI from the gas coin
 //! let amount = tx.pure(&1_000_000_000u64);
 //! let gas = tx.gas();
 //! let coins = tx.split_coins(gas, vec![amount]);

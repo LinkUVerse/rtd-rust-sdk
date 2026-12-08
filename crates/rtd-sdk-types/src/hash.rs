@@ -491,7 +491,7 @@ mod signing_message {
             const INTENT: Intent = Intent {
                 scope: IntentScope::TransactionData,
                 version: IntentVersion::V0,
-                app_id: IntentAppId::Rtd,
+                app_id: IntentAppId::Sui,
             };
             let digest = signing_digest(INTENT, self);
             digest.into_inner()
@@ -510,7 +510,7 @@ mod signing_message {
             const INTENT: Intent = Intent {
                 scope: IntentScope::PersonalMessage,
                 version: IntentVersion::V0,
-                app_id: IntentAppId::Rtd,
+                app_id: IntentAppId::Sui,
             };
             let digest = signing_digest(INTENT, &self.0);
             digest.into_inner()
@@ -522,7 +522,7 @@ mod signing_message {
             const INTENT: Intent = Intent {
                 scope: IntentScope::CheckpointSummary,
                 version: IntentVersion::V0,
-                app_id: IntentAppId::Rtd,
+                app_id: IntentAppId::Sui,
             };
             let mut message = Vec::new();
             message.extend(INTENT.to_bytes());
@@ -533,7 +533,7 @@ mod signing_message {
     }
 }
 
-/// A 1-byte domain separator for deriving `ObjectId`s in Rtd. It is starting from `0xf0` to ensure
+/// A 1-byte domain separator for deriving `ObjectId`s in Sui. It is starting from `0xf0` to ensure
 /// no hashing collision for any ObjectId vs Address which is derived as the hash of `flag ||
 /// pubkey`.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]

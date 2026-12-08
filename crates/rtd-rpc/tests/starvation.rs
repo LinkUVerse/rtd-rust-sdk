@@ -32,7 +32,7 @@ use proto::ledger_service_server::LedgerServiceServer;
 use proto::subscription_service_server::SubscriptionService;
 use proto::subscription_service_server::SubscriptionServiceServer;
 use rtd_rpc::Client;
-use rtd_rpc::proto::rtd::rpc::v2 as proto;
+use rtd_rpc::proto::sui::rpc::v2 as proto;
 
 /// Generous bound for calls that must complete; failure mode is a hang, so
 /// hitting this means the regression is back.

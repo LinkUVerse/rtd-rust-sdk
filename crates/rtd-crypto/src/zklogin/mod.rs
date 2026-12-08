@@ -72,7 +72,7 @@ impl ZkloginVerifier {
         self.circuit_mode
     }
 
-    /// Set which circuit mode version from rtd.
+    /// Set which circuit mode version from sui.
     pub fn set_circuit_mode(&mut self, circuit_mode: ZkLoginCircuitMode) {
         self.circuit_mode = circuit_mode;
     }

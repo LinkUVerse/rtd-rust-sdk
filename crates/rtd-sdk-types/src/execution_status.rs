@@ -54,7 +54,7 @@ pub enum ExecutionStatus {
 ///                 =/ insufficient-coin-balance
 ///                 =/ coin-balance-overflow
 ///                 =/ publish-error-non-zero-address
-///                 =/ rtd-move-verification-error
+///                 =/ sui-move-verification-error
 ///                 =/ move-primitive-runtime-error
 ///                 =/ move-abort
 ///                 =/ vm-verification-or-deserialization-error
@@ -74,7 +74,7 @@ pub enum ExecutionStatus {
 ///                 =/ package-upgrade-error
 ///                 =/ written-objects-too-large
 ///                 =/ certificate-denied
-///                 =/ rtd-move-verification-timedout
+///                 =/ sui-move-verification-timedout
 ///                 =/ consensus-object-operation-not-allowed
 ///                 =/ input-object-deleted
 ///                 =/ execution-canceled-due-to-consensus-object-congestion
@@ -92,7 +92,7 @@ pub enum ExecutionStatus {
 /// insufficient-coin-balance                           = %x07
 /// coin-balance-overflow                               = %x08
 /// publish-error-non-zero-address                      = %x09
-/// rtd-move-verification-error                         = %x0a
+/// sui-move-verification-error                         = %x0a
 /// move-primitive-runtime-error                        = %x0b (option move-location)
 /// move-abort                                          = %x0c move-location u64
 /// vm-verification-or-deserialization-error            = %x0d
@@ -112,7 +112,7 @@ pub enum ExecutionStatus {
 /// package-upgrade-error                               = %x1b package-upgrade-error
 /// written-objects-too-large                           = %x1c u64 u64
 /// certificate-denied                                  = %x1d
-/// rtd-move-verification-timedout                      = %x1e
+/// sui-move-verification-timedout                      = %x1e
 /// consensus-object-operation-not-allowed                 = %x1f
 /// input-object-deleted                                = %x20
 /// execution-canceled-due-to-consensus-object-congestion = %x21 (vector address)
@@ -167,8 +167,8 @@ pub enum ExecutionError {
     /// The modules in the package must have their self-addresses set to zero.
     PublishErrorNonZeroAddress,
 
-    /// Rtd Move Bytecode Verification Error.
-    RtdMoveVerificationError,
+    /// Sui Move Bytecode Verification Error.
+    SuiMoveVerificationError,
 
     //
     // MoveVm Errors
@@ -244,8 +244,8 @@ pub enum ExecutionError {
     /// Certificate is on the deny list
     CertificateDenied,
 
-    /// Rtd Move Bytecode verification timed out.
-    RtdMoveVerificationTimedout,
+    /// Sui Move Bytecode verification timed out.
+    SuiMoveVerificationTimedout,
 
     /// The requested consensus object operation is not allowed
     ConsensusObjectOperationNotAllowed,
@@ -292,6 +292,9 @@ pub enum ExecutionError {
 
     /// An input object with non-exclusive write mutability was modified
     NonExclusiveWriteInputObjectModified { object: Address },
+
+    /// The consensus commit timestamp is after the transaction's max_timestamp
+    TransactionExpired,
 }
 
 /// Location in move bytecode where an error occurred

@@ -3,16 +3,16 @@ use prost_types::FieldMask;
 use rtd_sdk_types::Address;
 
 use crate::field::FieldMaskUtil;
-use crate::proto::rtd::rpc::v2::Argument;
-use crate::proto::rtd::rpc::v2::GetObjectRequest;
-use crate::proto::rtd::rpc::v2::Input;
-use crate::proto::rtd::rpc::v2::ListOwnedObjectsRequest;
-use crate::proto::rtd::rpc::v2::MoveCall;
-use crate::proto::rtd::rpc::v2::Object;
-use crate::proto::rtd::rpc::v2::ProgrammableTransaction;
-use crate::proto::rtd::rpc::v2::SimulateTransactionRequest;
-use crate::proto::rtd::rpc::v2::Transaction;
-use crate::proto::rtd::rpc::v2::simulate_transaction_request::TransactionChecks;
+use crate::proto::sui::rpc::v2::Argument;
+use crate::proto::sui::rpc::v2::GetObjectRequest;
+use crate::proto::sui::rpc::v2::Input;
+use crate::proto::sui::rpc::v2::ListOwnedObjectsRequest;
+use crate::proto::sui::rpc::v2::MoveCall;
+use crate::proto::sui::rpc::v2::Object;
+use crate::proto::sui::rpc::v2::ProgrammableTransaction;
+use crate::proto::sui::rpc::v2::SimulateTransactionRequest;
+use crate::proto::sui::rpc::v2::Transaction;
+use crate::proto::sui::rpc::v2::simulate_transaction_request::TransactionChecks;
 
 use super::Client;
 use super::Result;
@@ -23,37 +23,37 @@ const MAX_REWARDS_PER_PTB: usize = 1023;
 
 #[derive(Debug)]
 pub struct DelegatedStake {
-    /// ObjectId of this StakedRtd delegation.
-    pub staked_rtd_id: Address,
+    /// ObjectId of this StakedSui delegation.
+    pub staked_sui_id: Address,
     /// Validator's Address.
     pub validator_address: Address,
     /// Staking pool object id.
     pub staking_pool: Address,
     /// The epoch at which the stake becomes active.
     pub activation_epoch: u64,
-    /// The staked RTD tokens.
+    /// The staked SUI tokens.
     pub principal: u64,
     /// The accrued rewards.
     pub rewards: u64,
 }
 
 #[derive(serde::Deserialize, Debug)]
-struct StakedRtd {
+struct StakedSui {
     id: Address,
     /// ID of the staking pool we are staking with.
     pool_id: Address,
     /// The epoch at which the stake becomes active.
     stake_activation_epoch: u64,
-    /// The staked RTD tokens.
+    /// The staked SUI tokens.
     principal: u64,
 }
 
 impl Client {
-    pub async fn get_delegated_stake(&mut self, staked_rtd_id: &Address) -> Result<DelegatedStake> {
-        let maybe_staked_rtd = self
+    pub async fn get_delegated_stake(&mut self, staked_sui_id: &Address) -> Result<DelegatedStake> {
+        let maybe_staked_sui = self
             .ledger_client()
             .get_object(
-                GetObjectRequest::new(staked_rtd_id)
+                GetObjectRequest::new(staked_sui_id)
                     .with_read_mask(FieldMask::from_str("contents")),
             )
             .await?
@@ -62,13 +62,13 @@ impl Client {
             .unwrap_or_default();
 
         let mut stakes = self
-            .try_create_delegated_stake_info(&[maybe_staked_rtd])
+            .try_create_delegated_stake_info(&[maybe_staked_sui])
             .await?;
         Ok(stakes.remove(0))
     }
 
     pub async fn list_delegated_stake(&mut self, address: &Address) -> Result<Vec<DelegatedStake>> {
-        const STAKED_RTD_TYPE: &str = "0x3::staking_pool::StakedRtd";
+        const STAKED_SUI_TYPE: &str = "0x3::staking_pool::StakedSui";
 
         let mut delegated_stakes = Vec::new();
 
@@ -76,7 +76,7 @@ impl Client {
             .with_owner(address)
             .with_page_size(500u32)
             .with_read_mask(FieldMask::from_str("contents"))
-            .with_object_type(STAKED_RTD_TYPE);
+            .with_object_type(STAKED_SUI_TYPE);
 
         loop {
             let response = self
@@ -85,7 +85,7 @@ impl Client {
                 .await?
                 .into_inner();
 
-            // with the fetched StakedRtd objects, attempt to calculate the rewards and create a
+            // with the fetched StakedSui objects, attempt to calculate the rewards and create a
             // DelegatedStake for each.
             delegated_stakes.extend(
                 self.try_create_delegated_stake_info(&response.objects)
@@ -106,35 +106,35 @@ impl Client {
 
     async fn try_create_delegated_stake_info(
         &mut self,
-        maybe_staked_rtd: &[Object],
+        maybe_staked_sui: &[Object],
     ) -> Result<Vec<DelegatedStake>> {
-        let staked_rtds = maybe_staked_rtd
+        let staked_suis = maybe_staked_sui
             .iter()
             .map(|o| {
                 o.contents()
-                    .deserialize::<StakedRtd>()
+                    .deserialize::<StakedSui>()
                     .map_err(Into::into)
                     .map_err(tonic::Status::from_error)
             })
-            .collect::<Result<Vec<StakedRtd>>>()?;
+            .collect::<Result<Vec<StakedSui>>>()?;
 
-        let ids = staked_rtds.iter().map(|s| s.id).collect::<Vec<_>>();
-        let pool_ids = staked_rtds.iter().map(|s| s.pool_id).collect::<Vec<_>>();
+        let ids = staked_suis.iter().map(|s| s.id).collect::<Vec<_>>();
+        let pool_ids = staked_suis.iter().map(|s| s.pool_id).collect::<Vec<_>>();
 
         let rewards = self.calculate_rewards(&ids).await?;
         let validator_addresses = self.get_validator_address_by_pool_id(&pool_ids).await?;
 
-        Ok(staked_rtds
+        Ok(staked_suis
             .into_iter()
             .zip(rewards)
             .zip(validator_addresses)
             .map(
-                |((staked_rtd, (_id, rewards)), (_pool_id, validator_address))| DelegatedStake {
-                    staked_rtd_id: staked_rtd.id,
+                |((staked_sui, (_id, rewards)), (_pool_id, validator_address))| DelegatedStake {
+                    staked_sui_id: staked_sui.id,
                     validator_address,
-                    staking_pool: staked_rtd.pool_id,
-                    activation_epoch: staked_rtd.stake_activation_epoch,
-                    principal: staked_rtd.principal,
+                    staking_pool: staked_sui.pool_id,
+                    activation_epoch: staked_sui.stake_activation_epoch,
+                    principal: staked_sui.principal,
                     rewards,
                 },
             )
@@ -143,9 +143,9 @@ impl Client {
 
     pub async fn calculate_rewards(
         &mut self,
-        staked_rtd_ids: &[Address],
+        staked_sui_ids: &[Address],
     ) -> Result<Vec<(Address, u64)>> {
-        let batches = staked_rtd_ids.chunks(MAX_REWARDS_PER_PTB).map(|batch| {
+        let batches = staked_sui_ids.chunks(MAX_REWARDS_PER_PTB).map(|batch| {
             let mut client = self.clone();
             async move { client.calculate_rewards_batch(batch).await }
         });
@@ -155,23 +155,23 @@ impl Client {
 
     async fn calculate_rewards_batch(
         &mut self,
-        staked_rtd_ids: &[Address],
+        staked_sui_ids: &[Address],
     ) -> Result<Vec<(Address, u64)>> {
         let mut ptb = ProgrammableTransaction::default()
             .with_inputs(vec![Input::default().with_object_id("0x5")]);
         let system_object = Argument::new_input(0);
 
-        for id in staked_rtd_ids {
-            let staked_rtd = Argument::new_input(ptb.inputs.len() as u16);
+        for id in staked_sui_ids {
+            let staked_sui = Argument::new_input(ptb.inputs.len() as u16);
 
             ptb.inputs.push(Input::default().with_object_id(id));
 
             ptb.commands.push(
                 MoveCall::default()
                     .with_package("0x3")
-                    .with_module("rtd_system")
+                    .with_module("sui_system")
                     .with_function("calculate_rewards")
-                    .with_arguments(vec![system_object, staked_rtd])
+                    .with_arguments(vec![system_object, staked_sui])
                     .into(),
             );
         }
@@ -197,15 +197,15 @@ impl Client {
             ));
         }
 
-        if staked_rtd_ids.len() != resp.command_outputs.len() {
+        if staked_sui_ids.len() != resp.command_outputs.len() {
             return Err(tonic::Status::from_error(
                 "missing transaction command_outputs".into(),
             ));
         }
 
-        let mut rewards = Vec::with_capacity(staked_rtd_ids.len());
+        let mut rewards = Vec::with_capacity(staked_sui_ids.len());
 
-        for (id, output) in staked_rtd_ids.iter().zip(resp.command_outputs) {
+        for (id, output) in staked_sui_ids.iter().zip(resp.command_outputs) {
             let bcs_rewards = output
                 .return_values
                 .first()
@@ -241,7 +241,7 @@ impl Client {
             ptb.commands.push(
                 MoveCall::default()
                     .with_package("0x3")
-                    .with_module("rtd_system")
+                    .with_module("sui_system")
                     .with_function("validator_address_by_pool_id")
                     .with_arguments(vec![system_object, pool_id])
                     .into(),

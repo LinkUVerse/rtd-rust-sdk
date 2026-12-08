@@ -43,7 +43,7 @@ impl Client {
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
     /// use rtd_graphql::Client;
     ///
-    /// let client = Client::new("https://graphql.mainnet.rtd.io/graphql")?;
+    /// let client = Client::new("https://graphql.mainnet.sui.io/graphql")?;
     /// let chain_id = client.chain_identifier().await?;
     /// println!("Connected to chain: {}", chain_id);
     /// # Ok(())
@@ -74,7 +74,7 @@ impl Client {
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
     /// use rtd_graphql::Client;
     ///
-    /// let client = Client::new("https://graphql.mainnet.rtd.io/graphql")?;
+    /// let client = Client::new("https://graphql.mainnet.sui.io/graphql")?;
     /// let version = client.protocol_version().await?;
     /// println!("Protocol version: {}", version);
     /// # Ok(())
@@ -107,7 +107,7 @@ impl Client {
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
     /// use rtd_graphql::Client;
     ///
-    /// let client = Client::new("https://graphql.mainnet.rtd.io/graphql")?;
+    /// let client = Client::new("https://graphql.mainnet.sui.io/graphql")?;
     ///
     /// // Get current epoch
     /// let epoch = client.epoch(None).await?;

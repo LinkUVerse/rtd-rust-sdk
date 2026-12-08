@@ -3,7 +3,7 @@
 
 type Query {
     chainIdentifier: String
-    object(id: RtdAddress!): Object
+    object(id: SuiAddress!): Object
     epoch: Epoch
     checkpoint: Checkpoint
     checkpoints: CheckpointConnection
@@ -13,7 +13,7 @@ type Query {
 }
 
 type Object {
-    address: RtdAddress
+    address: SuiAddress
     version: Int
 }
 
@@ -65,12 +65,12 @@ type MoveValue {
 
 type MoveObject {
     contents: MoveValue
-    address: RtdAddress
+    address: SuiAddress
 }
 
 union DynamicFieldValue = MoveObject | MoveValue
 
-scalar RtdAddress
+scalar SuiAddress
 scalar Int
 scalar String
 scalar JSON
