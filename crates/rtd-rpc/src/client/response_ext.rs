@@ -14,7 +14,7 @@ pub trait ResponseExt: sealed::Sealed {
 
 impl ResponseExt for http::header::HeaderMap {
     fn chain_id(&self) -> Option<Digest> {
-        self.get(crate::headers::X_SUI_CHAIN_ID)
+        self.get(crate::headers::X_RTD_CHAIN_ID)
             .map(http::header::HeaderValue::as_bytes)
             .and_then(|s| Digest::from_base58(s).ok())
     }

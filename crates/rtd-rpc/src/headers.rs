@@ -1,5 +1,5 @@
 /// Chain ID of the current chain
-pub const X_SUI_CHAIN_ID: &str = "x-sui-chain-id";
+pub const X_RTD_CHAIN_ID: &str = "x-sui-chain-id";
 
 /// Chain name of the current chain
 pub const X_SUI_CHAIN: &str = "x-sui-chain";
