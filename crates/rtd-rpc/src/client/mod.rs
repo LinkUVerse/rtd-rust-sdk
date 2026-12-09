@@ -93,7 +93,7 @@ const DEFAULT_NUM_CONNECTIONS: usize = 1;
 const DEFAULT_HTTP2_STREAM_WINDOW_SIZE: u32 = 2 * 1024 * 1024;
 const DEFAULT_HTTP2_CONNECTION_WINDOW_SIZE: u32 = 64 * 1024 * 1024;
 
-/// A gRPC client for the Sui fullnode RPC interface.
+/// A gRPC client for the Rtd fullnode RPC interface.
 ///
 /// RPCs made through a client and its clones are multiplexed over a single
 /// HTTP/2 connection by default; see
@@ -252,19 +252,19 @@ fn build_channel(
 }
 
 impl Client {
-    /// URL for the public-good, Sui Foundation provided fullnodes for mainnet.
+    /// URL for the public-good, Rtd Foundation provided fullnodes for mainnet.
     pub const MAINNET_FULLNODE: &str = "https://fullnode.mainnet.sui.io";
 
-    /// URL for the public-good, Sui Foundation provided fullnodes for testnet.
+    /// URL for the public-good, Rtd Foundation provided fullnodes for testnet.
     pub const TESTNET_FULLNODE: &str = "https://fullnode.testnet.sui.io";
 
-    /// URL for the public-good, Sui Foundation provided fullnodes for devnet.
+    /// URL for the public-good, Rtd Foundation provided fullnodes for devnet.
     pub const DEVNET_FULLNODE: &str = "https://fullnode.devnet.sui.io";
 
-    /// URL for the public-good, Sui Foundation provided archive for mainnet.
+    /// URL for the public-good, Rtd Foundation provided archive for mainnet.
     pub const MAINNET_ARCHIVE: &str = "https://archive.mainnet.sui.io";
 
-    /// URL for the public-good, Sui Foundation provided archive for testnet.
+    /// URL for the public-good, Rtd Foundation provided archive for testnet.
     pub const TESTNET_ARCHIVE: &str = "https://archive.testnet.sui.io";
 
     /// Build a client from a fully custom [`tonic::transport::Endpoint`].

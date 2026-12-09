@@ -12,7 +12,7 @@ use crate::client::ListConfig;
 /// otherwise.
 #[derive(Clone, Debug)]
 pub struct AuthenticatedEventsConfig {
-    /// The stream id (a Sui address, typically the publishing package's
+    /// The stream id (a Rtd address, typically the publishing package's
     /// id) to subscribe to.
     pub stream_id: Address,
 

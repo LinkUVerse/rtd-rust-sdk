@@ -79,14 +79,14 @@ impl ObjectReference {
     ) -> Self {
         use super::Identifier;
 
-        // Derive the accumulator object ID for (owner, Balance<SUI>).
+        // Derive the accumulator object ID for (owner, Balance<RTD>).
         //
         // The parent is the accumulator root object (0xacc). The key is
         // the BCS-serialized owner address. The key type tag is
-        // `accumulator::Key<balance::Balance<SUI>>`.
+        // `accumulator::Key<balance::Balance<RTD>>`.
         let accumulator_root = const { Address::from_static("0xacc") };
 
-        let balance_sui_type = StructTag::new(
+        let balance_rtd_type = StructTag::new(
             Address::TWO,
             Identifier::from_static("balance"),
             Identifier::from_static("Balance"),
@@ -96,7 +96,7 @@ impl ObjectReference {
             Address::TWO,
             Identifier::from_static("accumulator"),
             Identifier::from_static("Key"),
-            vec![balance_sui_type.into()],
+            vec![balance_rtd_type.into()],
         )
         .into();
 
@@ -213,7 +213,7 @@ pub enum ObjectData {
     Struct(MoveStruct),
     /// Map from each module name to raw serialized Move module bytes
     Package(MovePackage),
-    // ... Sui "native" types go here
+    // ... Rtd "native" types go here
 }
 
 /// A move package
@@ -332,10 +332,10 @@ pub struct UpgradeInfo {
 /// ```text
 /// object-move-struct = compressed-struct-tag bool u64 object-contents
 ///
-/// compressed-struct-tag = other-struct-type / gas-coin-type / staked-sui-type / coin-type
+/// compressed-struct-tag = other-struct-type / gas-coin-type / staked-rtd-type / coin-type
 /// other-struct-type     = %x00 struct-tag
 /// gas-coin-type         = %x01
-/// staked-sui-type       = %x02
+/// staked-rtd-type       = %x02
 /// coin-type             = %x03 type-tag
 ///
 /// ; first 32 bytes of the contents are the object's address
@@ -417,7 +417,7 @@ impl MoveStruct {
     }
 }
 
-/// Type of a Sui object
+/// Type of a Rtd object
 #[derive(Clone, Ord, PartialOrd, Eq, PartialEq, Debug)]
 pub enum ObjectType {
     /// Move package containing one or more bytecode modules
@@ -426,7 +426,7 @@ pub enum ObjectType {
     Struct(StructTag),
 }
 
-/// An object on the sui blockchain
+/// An object on the rtd blockchain
 ///
 /// # BCS
 ///
@@ -451,7 +451,7 @@ pub struct Object {
     /// The digest of the transaction that created or last mutated this object
     previous_transaction: Digest,
 
-    /// The amount of SUI we would rebate if this object gets deleted.
+    /// The amount of RTD we would rebate if this object gets deleted.
     /// This number is re-calculated each time the object is mutated based on
     /// the present storage gas price.
     storage_rebate: u64,
@@ -613,18 +613,18 @@ mod serialization {
     enum MoveStructType {
         /// A type that is not `0x2::coin::Coin<T>`
         Other(StructTag),
-        /// A SUI coin (i.e., `0x2::coin::Coin<0x2::sui::SUI>`)
+        /// A RTD coin (i.e., `0x2::coin::Coin<0x2::rtd::RTD>`)
         GasCoin,
-        /// A record of a staked SUI coin (i.e., `0x3::staking_pool::StakedSui`)
-        StakedSui,
-        /// A non-SUI coin type (i.e., `0x2::coin::Coin<T> where T != 0x2::sui::SUI`)
+        /// A record of a staked RTD coin (i.e., `0x3::staking_pool::StakedRtd`)
+        StakedRtd,
+        /// A non-RTD coin type (i.e., `0x2::coin::Coin<T> where T != 0x2::rtd::RTD`)
         Coin(TypeTag),
-        /// A SUI balance accumulator field
-        /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<0x2::sui::SUI>>, 0x2::accumulator::U128>`)
-        SuiBalanceAccumulatorField,
-        /// A non-SUI balance accumulator field
+        /// A RTD balance accumulator field
+        /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<0x2::rtd::RTD>>, 0x2::accumulator::U128>`)
+        RtdBalanceAccumulatorField,
+        /// A non-RTD balance accumulator field
         /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<T>>, 0x2::accumulator::U128>`
-        /// where T != 0x2::sui::SUI)
+        /// where T != 0x2::rtd::RTD)
         BalanceAccumulatorField(TypeTag),
     }
 
@@ -633,18 +633,18 @@ mod serialization {
     enum MoveStructTypeRef<'a> {
         /// A type that is not `0x2::coin::Coin<T>`
         Other(&'a StructTag),
-        /// A SUI coin (i.e., `0x2::coin::Coin<0x2::sui::SUI>`)
+        /// A RTD coin (i.e., `0x2::coin::Coin<0x2::rtd::RTD>`)
         GasCoin,
-        /// A record of a staked SUI coin (i.e., `0x3::staking_pool::StakedSui`)
-        StakedSui,
-        /// A non-SUI coin type (i.e., `0x2::coin::Coin<T> where T != 0x2::sui::SUI`)
+        /// A record of a staked RTD coin (i.e., `0x3::staking_pool::StakedRtd`)
+        StakedRtd,
+        /// A non-RTD coin type (i.e., `0x2::coin::Coin<T> where T != 0x2::rtd::RTD`)
         Coin(&'a TypeTag),
-        /// A SUI balance accumulator field
-        /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<0x2::sui::SUI>>, 0x2::accumulator::U128>`)
-        SuiBalanceAccumulatorField,
-        /// A non-SUI balance accumulator field
+        /// A RTD balance accumulator field
+        /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<0x2::rtd::RTD>>, 0x2::accumulator::U128>`)
+        RtdBalanceAccumulatorField,
+        /// A non-RTD balance accumulator field
         /// (i.e., `0x2::dynamic_field::Field<0x2::accumulator::Key<0x2::balance::Balance<T>>, 0x2::accumulator::U128>`
-        /// where T != 0x2::sui::SUI)
+        /// where T != 0x2::rtd::RTD)
         BalanceAccumulatorField(&'a TypeTag),
     }
 
@@ -653,10 +653,10 @@ mod serialization {
             match self {
                 MoveStructType::Other(tag) => tag,
                 MoveStructType::GasCoin => StructTag::gas_coin(),
-                MoveStructType::StakedSui => StructTag::staked_sui(),
+                MoveStructType::StakedRtd => StructTag::staked_rtd(),
                 MoveStructType::Coin(type_tag) => StructTag::coin(type_tag),
-                MoveStructType::SuiBalanceAccumulatorField => {
-                    StructTag::balance_accumulator_field(StructTag::sui().into())
+                MoveStructType::RtdBalanceAccumulatorField => {
+                    StructTag::balance_accumulator_field(StructTag::rtd().into())
                 }
                 MoveStructType::BalanceAccumulatorField(type_tag) => {
                     StructTag::balance_accumulator_field(type_tag)
@@ -671,9 +671,9 @@ mod serialization {
             match self {
                 Self::Other(_) => 0,
                 Self::GasCoin => 1,
-                Self::StakedSui => 2,
+                Self::StakedRtd => 2,
                 Self::Coin(_) => 3,
-                Self::SuiBalanceAccumulatorField => 4,
+                Self::RtdBalanceAccumulatorField => 4,
                 Self::BalanceAccumulatorField(_) => 5,
             }
         }
@@ -696,15 +696,15 @@ mod serialization {
                 }
             } else if address == &Address::THREE
                 && module == "staking_pool"
-                && name == "StakedSui"
+                && name == "StakedRtd"
                 && type_params.is_empty()
             {
-                Self::StakedSui
+                Self::StakedRtd
             } else if let Some(coin_type) = s.is_balance_accumulator_field() {
                 if let TypeTag::Struct(s_inner) = coin_type
                     && s_inner.is_gas()
                 {
-                    Self::SuiBalanceAccumulatorField
+                    Self::RtdBalanceAccumulatorField
                 } else {
                     Self::BalanceAccumulatorField(coin_type)
                 }
@@ -717,9 +717,9 @@ mod serialization {
             match self {
                 Self::Other(_) => 0,
                 Self::GasCoin => 1,
-                Self::StakedSui => 2,
+                Self::StakedRtd => 2,
                 Self::Coin(_) => 3,
-                Self::SuiBalanceAccumulatorField => 4,
+                Self::RtdBalanceAccumulatorField => 4,
                 Self::BalanceAccumulatorField(_) => 5,
             }
         }
@@ -745,7 +745,7 @@ mod serialization {
             // Enforce that the wire form matches the canonical encoding for
             // the resulting `StructTag`. Without this, the same logical
             // value could be reached from multiple BCS byte strings (e.g.
-            // `Other(0x2::coin::Coin<0x2::sui::SUI>)` vs `GasCoin`), but
+            // `Other(0x2::coin::Coin<0x2::rtd::RTD>)` vs `GasCoin`), but
             // re-serializing via `MoveStructTypeRef::from_struct_tag` would
             // always emit the specialized form, breaking byte-faithful
             // round-trips and any downstream digest computed over them.
@@ -847,7 +847,7 @@ mod serialization {
 
         #[test]
         fn object_fixture() {
-            const SUI_COIN: &[u8] = &[
+            const RTD_COIN: &[u8] = &[
                 0, 1, 1, 32, 79, 43, 0, 0, 0, 0, 0, 40, 35, 95, 175, 213, 151, 87, 206, 190, 35,
                 131, 79, 35, 254, 22, 15, 181, 40, 108, 28, 77, 68, 229, 107, 254, 191, 160, 196,
                 186, 42, 2, 122, 53, 52, 133, 199, 58, 0, 0, 0, 0, 0, 79, 255, 208, 0, 85, 34, 190,
@@ -857,7 +857,7 @@ mod serialization {
                 141, 20, 15, 85, 96, 19, 15, 0, 0, 0, 0, 0,
             ];
 
-            const SUI_STAKE: &[u8] = &[
+            const RTD_STAKE: &[u8] = &[
                 0, 2, 1, 154, 1, 52, 5, 0, 0, 0, 0, 80, 3, 112, 71, 231, 166, 234, 205, 164, 99,
                 237, 29, 56, 97, 170, 21, 96, 105, 158, 227, 122, 22, 251, 60, 162, 12, 97, 151,
                 218, 71, 253, 231, 239, 116, 138, 12, 233, 128, 195, 128, 77, 33, 38, 122, 77, 53,
@@ -947,7 +947,7 @@ mod serialization {
                 13, 89, 18, 159, 205, 129, 112, 131, 112, 192, 126, 0, 0, 0, 0, 0,
             ];
 
-            for fixture in [SUI_COIN, SUI_STAKE, NFT, FUD_COIN, BULLSHARK_PACKAGE] {
+            for fixture in [RTD_COIN, RTD_STAKE, NFT, FUD_COIN, BULLSHARK_PACKAGE] {
                 let object: Object = bcs::from_bytes(fixture).unwrap();
                 assert_eq!(bcs::to_bytes(&object).unwrap(), fixture);
 
@@ -961,18 +961,18 @@ mod serialization {
         // address balances
         #[test]
         fn address_balance_objects() {
-            let non_sui_address_balance_type = "AAUHIRSU0QWQjjOQW/wFv4O24+PddAa8JQ45YwhB+i7EfzgGY29pbl9hBkNPSU5fQQAAEAAAAAAAAABQCSgWThHEQ1NqPKQQsXVKd/yFD0FSDYUtrvXx1xt+jIk0Bsyk3bbd4hLE1MDxwok6jzp0k3365HVXhJgmi+4vjcQJAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACswgmPj1SN1ZkPLtiVtVs0XD3QCgS/YYUFBh9Q6p4b+zoJAAAAAAAAAAAA==";
+            let non_rtd_address_balance_type = "AAUHIRSU0QWQjjOQW/wFv4O24+PddAa8JQ45YwhB+i7EfzgGY29pbl9hBkNPSU5fQQAAEAAAAAAAAABQCSgWThHEQ1NqPKQQsXVKd/yFD0FSDYUtrvXx1xt+jIk0Bsyk3bbd4hLE1MDxwok6jzp0k3365HVXhJgmi+4vjcQJAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACswgmPj1SN1ZkPLtiVtVs0XD3QCgS/YYUFBh9Q6p4b+zoJAAAAAAAAAAAA==";
 
-            let non_sui = Object::from_bcs_base64(non_sui_address_balance_type).unwrap();
+            let non_rtd = Object::from_bcs_base64(non_rtd_address_balance_type).unwrap();
             assert_eq!(
-                non_sui.to_bcs_base64().unwrap(),
-                non_sui_address_balance_type
+                non_rtd.to_bcs_base64().unwrap(),
+                non_rtd_address_balance_type
             );
 
-            let sui_address_balance_type = "AAQAAgAAAAAAAABQlJ321C1hKFc15SQmGZUdTDrwVh7xQ46GoV2zEnFK88b/JOPl1wGyhHd/R1itnNXhAzGoyXuDHuOL3V34auvxf+gDAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACswgjRbaObiwu6bn07xewfd3V9iFJfbhcaWy7K6YgNsZdKkAAAAAAAAAAA==";
+            let rtd_address_balance_type = "AAQAAgAAAAAAAABQlJ321C1hKFc15SQmGZUdTDrwVh7xQ46GoV2zEnFK88b/JOPl1wGyhHd/R1itnNXhAzGoyXuDHuOL3V34auvxf+gDAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACswgjRbaObiwu6bn07xewfd3V9iFJfbhcaWy7K6YgNsZdKkAAAAAAAAAAA==";
 
-            let sui = Object::from_bcs_base64(sui_address_balance_type).unwrap();
-            assert_eq!(sui.to_bcs_base64().unwrap(), sui_address_balance_type);
+            let rtd = Object::from_bcs_base64(rtd_address_balance_type).unwrap();
+            assert_eq!(rtd.to_bcs_base64().unwrap(), rtd_address_balance_type);
         }
 
         // Regression test: deserializing a `MoveStruct` whose `contents` is
@@ -1067,15 +1067,15 @@ mod serialization {
                     [&[0u8][..], &bcs::to_bytes(&StructTag::gas_coin()).unwrap()].concat(),
                 ),
                 (
-                    "Other(StakedSui tag)",
+                    "Other(StakedRtd tag)",
                     [
                         &[0u8][..],
-                        &bcs::to_bytes(&StructTag::staked_sui()).unwrap(),
+                        &bcs::to_bytes(&StructTag::staked_rtd()).unwrap(),
                     ]
                     .concat(),
                 ),
                 (
-                    "Other(Coin<non-SUI> tag)",
+                    "Other(Coin<non-RTD> tag)",
                     [
                         &[0u8][..],
                         &bcs::to_bytes(&StructTag::coin(TypeTag::U64)).unwrap(),
@@ -1083,29 +1083,29 @@ mod serialization {
                     .concat(),
                 ),
                 (
-                    "Other(SuiBalanceAccumulatorField tag)",
+                    "Other(RtdBalanceAccumulatorField tag)",
                     [
                         &[0u8][..],
                         &bcs::to_bytes(&StructTag::balance_accumulator_field(
-                            StructTag::sui().into(),
+                            StructTag::rtd().into(),
                         ))
                         .unwrap(),
                     ]
                     .concat(),
                 ),
                 (
-                    "Coin(SUI's TypeTag)",
+                    "Coin(RTD's TypeTag)",
                     [
                         &[3u8][..],
-                        &bcs::to_bytes(&TypeTag::from(StructTag::sui())).unwrap(),
+                        &bcs::to_bytes(&TypeTag::from(StructTag::rtd())).unwrap(),
                     ]
                     .concat(),
                 ),
                 (
-                    "BalanceAccumulatorField(SUI's TypeTag)",
+                    "BalanceAccumulatorField(RTD's TypeTag)",
                     [
                         &[5u8][..],
-                        &bcs::to_bytes(&TypeTag::from(StructTag::sui())).unwrap(),
+                        &bcs::to_bytes(&TypeTag::from(StructTag::rtd())).unwrap(),
                     ]
                     .concat(),
                 ),

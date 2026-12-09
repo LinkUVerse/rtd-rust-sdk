@@ -108,7 +108,7 @@ impl MultisigMember {
 /// A multisig committee
 ///
 /// A `MultisigCommittee` is a set of members who collectively control a single `Address` on the
-/// Sui blockchain. The number of required signautres to authorize the execution of a transaction
+/// Rtd blockchain. The number of required signautres to authorize the execution of a transaction
 /// is determined by `(signature_0_weight + signature_1_weight ..) >= threshold`.
 ///
 /// # Validity

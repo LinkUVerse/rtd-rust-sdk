@@ -20,11 +20,11 @@ use super::SimpleSignature;
 /// ```
 ///
 /// See [CollectedClientData](https://www.w3.org/TR/webauthn-2/#dictdef-collectedclientdata) for
-/// the required json-schema for the `client-data-json` rule. In addition, Sui currently requires
+/// the required json-schema for the `client-data-json` rule. In addition, Rtd currently requires
 /// that the `CollectedClientData.type` field is required to be `webauthn.get`.
 ///
 /// Note: Due to historical reasons, signatures are serialized slightly different from the majority
-/// of the types in Sui. In particular if a signature is ever embedded in another structure it
+/// of the types in Rtd. In particular if a signature is ever embedded in another structure it
 /// generally is serialized as `bytes` meaning it has a length prefix that defines the length of
 /// the completely serialized signature.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -339,7 +339,7 @@ mod serialization {
     pub(super) enum ClientDataType {
         /// Serializes to the string `"webauthn.get"`
         ///
-        /// Passkey's in Sui only support the value `"webauthn.get"`, other values will be rejected.
+        /// Passkey's in Rtd only support the value `"webauthn.get"`, other values will be rejected.
         #[serde(rename = "webauthn.get")]
         Get,
         // /// Serializes to the string `"webauthn.create"`

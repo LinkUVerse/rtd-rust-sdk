@@ -679,7 +679,7 @@ fn rsa_num_bits(modulus: &[u8]) -> u64 {
     }
 }
 
-/// Calculate the Sui address based on address seed and address params.
+/// Calculate the Rtd address based on address seed and address params.
 #[allow(unused)]
 fn gen_address_seed(
     salt: &str,

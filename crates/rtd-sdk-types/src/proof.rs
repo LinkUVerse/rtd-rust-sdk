@@ -208,7 +208,7 @@ fn check_summary_commits_to_tree_root(
 /// digests.
 ///
 /// This mirrors upstream's
-/// `sui_types::digests::CheckpointArtifactsDigest::from_artifact_digests`,
+/// `rtd_types::digests::CheckpointArtifactsDigest::from_artifact_digests`,
 /// which is `BLAKE2b-256(bcs(Vec<Digest>))`. Both upstream's `Digest` and
 /// this crate's [`Digest`] BCS-encode as a one-byte length prefix (`0x20`)
 /// followed by 32 raw bytes, so a `Vec<Digest>` round-trips through BCS
@@ -492,7 +492,7 @@ mod tests {
     /// Cross-implementation pin: the artifacts digest for a one-element
     /// `Vec<Digest>` containing the all-zero digest must match the value
     /// produced by upstream
-    /// `sui_types::digests::CheckpointArtifactsDigest::from_artifact_digests`,
+    /// `rtd_types::digests::CheckpointArtifactsDigest::from_artifact_digests`,
     /// captured from a local run of upstream as base58
     /// `Hu1Kq6yF9jGgTd5o9Tav3saEFSzTg7ZKehYqa8QvQXGE`.
     #[test]

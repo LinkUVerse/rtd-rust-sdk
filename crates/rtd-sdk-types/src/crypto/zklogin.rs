@@ -17,7 +17,7 @@ use crate::u256::U256;
 /// ```
 ///
 /// Note: Due to historical reasons, signatures are serialized slightly different from the majority
-/// of the types in Sui. In particular if a signature is ever embedded in another structure it
+/// of the types in Rtd. In particular if a signature is ever embedded in another structure it
 /// generally is serialized as `bytes` meaning it has a length prefix that defines the length of
 /// the completely serialized signature.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -428,7 +428,7 @@ pub struct CircomG2(pub [[Bn254FieldElement; 2]; 3]);
 ///
 /// ## Note
 ///
-/// Due to a historical bug that was introduced in the Sui Typescript SDK when the zklogin
+/// Due to a historical bug that was introduced in the Rtd Typescript SDK when the zklogin
 /// authenticator was first introduced, there are now possibly two "valid" addresses for each
 /// zklogin authenticator depending on the bit-pattern of the `address_seed` value.
 ///
@@ -437,7 +437,7 @@ pub struct CircomG2(pub [[Bn254FieldElement; 2]; 3]);
 /// hashing, leading to a different derived address. This incorrectly derived address was
 /// presented to users of various wallets, leading them to sending funds to these addresses
 /// that they couldn't access. Instead of letting these users lose any assets that were sent to
-/// these addresses, the Sui network decided to change the protocol to allow for a zklogin
+/// these addresses, the Rtd network decided to change the protocol to allow for a zklogin
 /// authenticator who's `address_seed` value had leading zero-bytes be authorized to sign for
 /// both the addresses derived from both the unpadded and padded `address_seed` value.
 ///

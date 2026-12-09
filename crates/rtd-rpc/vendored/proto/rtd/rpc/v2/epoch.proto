@@ -17,7 +17,7 @@ message Epoch {
   // The committee governing this epoch.
   optional ValidatorCommittee committee = 2;
 
-  // Snapshot of Sui's SystemState (`0x3::sui_system::SystemState`) at the
+  // Snapshot of Rtd's SystemState (`0x3::rtd_system::SystemState`) at the
   // beginning of the epoch, except for the current epoch (see
   // `GetEpochRequest.epoch`). For the current epoch, fullnodes return their
   // live state; kv-rpc returns the state at the highest checkpoint it has
@@ -67,7 +67,7 @@ message Epoch {
   // is.
   optional bool ended_in_safe_mode = 12;
 
-  // Totals from the `0x3::sui_system_state_inner::SystemEpochInfoEvent`
+  // Totals from the `0x3::rtd_system_state_inner::SystemEpochInfoEvent`
   // emitted when this epoch ended. Set only when `last_checkpoint` is, and
   // unset if the epoch ended in safe mode.
   optional SystemEpochInfo system_epoch_info = 13;

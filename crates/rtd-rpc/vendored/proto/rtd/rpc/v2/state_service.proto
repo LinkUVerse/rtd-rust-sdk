@@ -67,7 +67,7 @@ message CoinMetadata {
   }
 
   // ObjectId of the `0x2::coin::CoinMetadata` object or
-  // 0x2::sui::coin_registry::Currency object (when registered with CoinRegistry).
+  // 0x2::rtd::coin_registry::Currency object (when registered with CoinRegistry).
   optional string id = 1;
   // Number of decimal places to coin uses.
   optional uint32 decimals = 2;
@@ -138,10 +138,10 @@ message RegulatedCoinMetadata {
 
 // Request message for `LiveDataService.GetBalance`.
 message GetBalanceRequest {
-  // Required. The owner's Sui address.
+  // Required. The owner's Rtd address.
   optional string owner = 1;
 
-  // Required. The type names for the coin (e.g., 0x2::sui::SUI).
+  // Required. The type names for the coin (e.g., 0x2::rtd::RTD).
   optional string coin_type = 2;
 
   // Optional. Read the balance at the end of this checkpoint, within the
@@ -194,7 +194,7 @@ message BatchGetBalancesResponse {
 
 // Request message for `LiveDataService.ListBalances`.
 message ListBalancesRequest {
-  // Required. The owner's Sui address.
+  // Required. The owner's Rtd address.
   optional string owner = 1;
 
   // The maximum number of balance entries to return. The service may return fewer than this value.
@@ -290,7 +290,7 @@ message ListBalancesResponse {
 
 // Balance information for a specific coin type.
 message Balance {
-  // The type of the coin (e.g., 0x2::sui::SUI).
+  // The type of the coin (e.g., 0x2::rtd::RTD).
   optional string coin_type = 1;
 
   // The total balance of `coin_type` in its smallest unit.

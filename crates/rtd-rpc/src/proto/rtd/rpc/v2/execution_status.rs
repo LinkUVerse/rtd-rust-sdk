@@ -4,12 +4,12 @@ use tap::Pipe;
 
 impl ::prost::Name for ExecutionError {
     const NAME: &'static str = "ExecutionError";
-    const PACKAGE: &'static str = "sui.rpc.v2";
+    const PACKAGE: &'static str = "rtd.rpc.v2";
     fn full_name() -> ::prost::alloc::string::String {
-        "sui.rpc.v2.ExecutionError".into()
+        "rtd.rpc.v2.ExecutionError".into()
     }
     fn type_url() -> ::prost::alloc::string::String {
-        "/sui.rpc.v2.ExecutionError".into()
+        "/rtd.rpc.v2.ExecutionError".into()
     }
 }
 

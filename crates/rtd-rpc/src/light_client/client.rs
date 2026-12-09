@@ -78,7 +78,7 @@ pub enum CheckpointObjectProof {
 /// A light client that authenticates state against a trusted validator
 /// committee.
 ///
-/// `LightClient` owns a [`Client`] for talking to a Sui gRPC endpoint and
+/// `LightClient` owns a [`Client`] for talking to a Rtd gRPC endpoint and
 /// an [`EpochCache`] seeded with a starting committee. Each verification
 /// call advances the cache forward as far as needed (BLS-verifying each
 /// epoch transition along the way), verifies the response's checkpoint

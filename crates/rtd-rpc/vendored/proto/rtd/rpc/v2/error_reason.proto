@@ -5,14 +5,14 @@ syntax = "proto3";
 
 package rtd.rpc.v2;
 
-// Error reasons in the `sui.io` error domain, used as the `reason` of a
+// Error reasons in the `rtd.io` error domain, used as the `reason` of a
 // `google.rpc.ErrorInfo` or of a `google.rpc.BadRequest.FieldViolation`.
 enum ErrorReason {
   ERROR_REASON_UNKNOWN = 0;
   FIELD_INVALID = 1;
   FIELD_MISSING = 2;
 
-  // Gas selection could not find enough SUI to cover the gas budget.
+  // Gas selection could not find enough RTD to cover the gas budget.
   // `SimulateTransaction` returns this with `INVALID_ARGUMENT`. Gas selection
   // runs only when `do_gas_selection` is set, `checks` is not `DISABLED`, and
   // the transaction has no gas payment objects. When the server estimates the
@@ -26,7 +26,7 @@ enum ErrorReason {
   // 8924024 MIST:
   //
   //     { "reason": "INSUFFICIENT_GAS_BALANCE",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "owner": "0x0000000000000000000000000000000000000000000000000000000000000123",
   //         "requiredBudget": "8924024",
@@ -47,12 +47,12 @@ enum ErrorReason {
   //   worth `requiredBudget` covers that increase unless `coinBalance` is
   //   less than the cost of loading one coin; a new coin worth only
   //   `requiredBudget` minus `coinBalance` can fall short.
-  // - `coinBalance`: total of the gas owner's `Coin<SUI>` objects considered
+  // - `coinBalance`: total of the gas owner's `Coin<RTD>` objects considered
   //   by gas selection: owned, non-consensus coins not already used as
   //   transaction inputs, largest first, up to the protocol's maximum number
   //   of gas payment objects.
-  // - `addressBalance`: the gas owner's SUI address balance remaining after
-  //   the transaction's own explicit SUI withdrawals from the gas owner; "0"
+  // - `addressBalance`: the gas owner's RTD address balance remaining after
+  //   the transaction's own explicit RTD withdrawals from the gas owner; "0"
   //   if there is none.
   //
   // The two balances are reported separately because they combine
@@ -84,7 +84,7 @@ enum ErrorReason {
   // Example of an ErrorInfo for a Move abort in the first command:
   //
   //     { "reason": "TRANSACTION_EXECUTION_FAILED",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "kind": "MOVE_ABORT",
   //         "command": "0"
@@ -144,7 +144,7 @@ enum ErrorReason {
   // checkpoint 1205, sent to a server whose latest indexed checkpoint is 1199:
   //
   //     { "reason": "ABOVE_LATEST_AVAILABLE",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "bound": "cursor",
   //         "requestedCheckpoint": "1205",
@@ -216,7 +216,7 @@ enum ErrorReason {
   // is 5000:
   //
   //     { "reason": "BELOW_EARLIEST_AVAILABLE",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "lowestAvailableCheckpoint": "5000"
   //       }
@@ -242,7 +242,7 @@ enum ErrorReason {
   // Example of an ErrorInfo for an object deleted at version 42:
   //
   //     { "reason": "OBJECT_REMOVED",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "removedVersion": "42",
   //         "removalKind": "DELETED"
@@ -265,7 +265,7 @@ enum ErrorReason {
   // Example of an ErrorInfo from a server without RPC indexes:
   //
   //     { "reason": "NOT_SERVED_HERE",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "cause": "no_rpc_indexes"
   //       }
@@ -277,7 +277,7 @@ enum ErrorReason {
   //   "disabled_by_config" (its configuration turns the method or this kind
   //   of request off) or "uncertified_live_state" (its live state includes
   //   data the network has not certified yet, so it cannot serve the request
-  //   at the requested finality level; send `x-sui-finality-level: executed`,
+  //   at the requested finality level; send `x-rtd-finality-level: executed`,
   //   or use a server whose live state is certified). More causes may be
   //   added.
   NOT_SERVED_HERE = 8;
@@ -290,7 +290,7 @@ enum ErrorReason {
   // snapshot:
   //
   //     { "reason": "NOT_READY",
-  //       "domain": "sui.io",
+  //       "domain": "rtd.io",
   //       "metadata": {
   //         "cause": "restore_backfill"
   //       }
@@ -323,7 +323,7 @@ enum ErrorReason {
   // whose latest version on this server is 8:
   //
   //     { "reason": "VERSION_NOT_RETAINED",
-  //       "domain": "sui.io"
+  //       "domain": "rtd.io"
   //     }
   //
   // It carries no metadata.

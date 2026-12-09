@@ -16,7 +16,7 @@ use crate::scalars::BigInt;
 /// Balance information for a coin type.
 #[derive(Debug, Clone)]
 pub struct Balance {
-    /// The coin type (e.g., `0x2::sui::SUI`).
+    /// The coin type (e.g., `0x2::rtd::RTD`).
     pub coin_type: StructTag,
     /// The total balance in base units.
     pub total_balance: u64,
@@ -37,10 +37,10 @@ impl Client {
     ///     let client = Client::new(Client::MAINNET)?;
     ///     let owner: Address = "0x123...".parse()?;
     ///
-    ///     // Get SUI balance using the helper
-    ///     let sui_balance = client.get_balance(owner, &StructTag::sui()).await?;
-    ///     if let Some(bal) = sui_balance {
-    ///         println!("SUI balance: {}", bal.total_balance);
+    ///     // Get RTD balance using the helper
+    ///     let rtd_balance = client.get_balance(owner, &StructTag::rtd()).await?;
+    ///     if let Some(bal) = rtd_balance {
+    ///         println!("RTD balance: {}", bal.total_balance);
     ///     }
     ///
     ///     // Get balance for other coin types by parsing the type string
@@ -67,7 +67,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($owner: SuiAddress!, $coinType: String!) {
+            "query($owner: RtdAddress!, $coinType: String!) {
                 address(address: $owner) {
                     balance(coinType: $coinType) {
                         coinType {
@@ -147,7 +147,7 @@ impl Client {
         }
 
         const QUERY: &str = graphql_query!(
-            "query($owner: SuiAddress!, $after: String) {
+            "query($owner: RtdAddress!, $after: String) {
                 address(address: $owner) {
                     balances(after: $after) {
                         pageInfo {
@@ -234,7 +234,7 @@ mod tests {
                     "address": {
                         "balance": {
                             "coinType": {
-                                "repr": "0x2::sui::SUI"
+                                "repr": "0x2::rtd::RTD"
                             },
                             "totalBalance": "1000000000"
                         }
@@ -247,14 +247,14 @@ mod tests {
         let client = Client::new(&mock_server.uri()).unwrap();
         let owner: Address = "0x1".parse().unwrap();
 
-        let result = client.get_balance(owner, &StructTag::sui()).await;
+        let result = client.get_balance(owner, &StructTag::rtd()).await;
         assert!(result.is_ok());
 
         let balance = result.unwrap();
         assert!(balance.is_some());
 
         let balance = balance.unwrap();
-        assert_eq!(balance.coin_type, StructTag::sui());
+        assert_eq!(balance.coin_type, StructTag::rtd());
         assert_eq!(balance.total_balance, 1000000000);
     }
 
@@ -277,7 +277,7 @@ mod tests {
         let client = Client::new(&mock_server.uri()).unwrap();
         let owner: Address = "0x1".parse().unwrap();
 
-        let result = client.get_balance(owner, &StructTag::sui()).await;
+        let result = client.get_balance(owner, &StructTag::rtd()).await;
         assert!(result.is_ok());
         assert!(result.unwrap().is_none());
     }
@@ -293,7 +293,7 @@ mod tests {
                     "address": {
                         "balance": {
                             "coinType": {
-                                "repr": "0x2::sui::SUI"
+                                "repr": "0x2::rtd::RTD"
                             },
                             "totalBalance": "not_a_number"
                         }
@@ -306,7 +306,7 @@ mod tests {
         let client = Client::new(&mock_server.uri()).unwrap();
         let owner: Address = "0x1".parse().unwrap();
 
-        let result = client.get_balance(owner, &StructTag::sui()).await;
+        let result = client.get_balance(owner, &StructTag::rtd()).await;
         assert!(matches!(result, Err(Error::Request(e)) if e.is_decode()));
     }
 
@@ -357,7 +357,7 @@ mod tests {
                             },
                             "nodes": [
                                 {
-                                    "coinType": { "repr": "0x2::sui::SUI" },
+                                    "coinType": { "repr": "0x2::rtd::RTD" },
                                     "totalBalance": "1000000000"
                                 },
                                 {
@@ -383,7 +383,7 @@ mod tests {
         assert!(balances[1].is_ok());
 
         let bal1 = balances[0].as_ref().unwrap();
-        assert_eq!(bal1.coin_type, StructTag::sui());
+        assert_eq!(bal1.coin_type, StructTag::rtd());
         assert_eq!(bal1.total_balance, 1000000000);
 
         let bal2 = balances[1].as_ref().unwrap();
@@ -413,7 +413,7 @@ mod tests {
                                     },
                                     "nodes": [
                                         {
-                                            "coinType": { "repr": "0x2::sui::SUI" },
+                                            "coinType": { "repr": "0x2::rtd::RTD" },
                                             "totalBalance": "1000000000"
                                         }
                                     ]
@@ -464,7 +464,7 @@ mod tests {
         assert_eq!(call_count.load(Ordering::SeqCst), 2);
 
         let bal1 = balances[0].as_ref().unwrap();
-        assert_eq!(bal1.coin_type, StructTag::sui());
+        assert_eq!(bal1.coin_type, StructTag::rtd());
         assert_eq!(bal1.total_balance, 1000000000);
 
         let bal2 = balances[1].as_ref().unwrap();

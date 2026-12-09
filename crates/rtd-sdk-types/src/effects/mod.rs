@@ -123,7 +123,7 @@ impl TransactionEffects {
 /// Fields that V1 effects do not store (input digests, input owners) are
 /// modelled as `Option`, and are always `None` for V1-sourced changes.
 ///
-/// The enum is `#[non_exhaustive]` because the Sui protocol may add new kinds
+/// The enum is `#[non_exhaustive]` because the Rtd protocol may add new kinds
 /// of object change in the future; pattern matches on it should include a
 /// catch-all arm.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]

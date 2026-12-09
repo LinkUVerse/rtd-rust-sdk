@@ -121,7 +121,7 @@ message MoveTable {
 }
 
 message StakeSubsidy {
-  // Balance of SUI set aside for stake subsidies that will be drawn down over time.
+  // Balance of RTD set aside for stake subsidies that will be drawn down over time.
   optional uint64 balance = 1;
 
   // Count of the number of times stake subsidies have been distributed.
@@ -174,9 +174,9 @@ message ValidatorSet {
   // pointing to `active_validators`.
   repeated uint64 pending_removals = 4;
 
-  // Mappings from staking pool's ID to the sui address of a validator.
+  // Mappings from staking pool's ID to the rtd address of a validator.
   //
-  // key: address (staking pool Id), value: address (sui address of the validator)
+  // key: address (staking pool Id), value: address (rtd address of the validator)
   optional MoveTable staking_pool_mappings = 5;
 
   // Mapping from a staking pool ID to the inactive validator that has that pool as its staking pool.
@@ -191,7 +191,7 @@ message ValidatorSet {
   // When the candidate has met the min stake requirement, they can call `request_add_validator` to
   // officially add them to the active validator set `active_validators` next epoch.
   //
-  // key: address (sui address of the validator), value: 0x3::validator_wrapper::ValidatorWrapper
+  // key: address (rtd address of the validator), value: 0x3::validator_wrapper::ValidatorWrapper
   optional MoveTable validator_candidates = 7;
 
   // Table storing the number of epochs during which a validator's stake has been below the low stake threshold.
@@ -208,7 +208,7 @@ message Validator {
   // A unique human-readable name of this validator.
   optional string name = 1;
 
-  // The Sui Address of the validator. This is the sender that created the Validator object,
+  // The Rtd Address of the validator. This is the sender that created the Validator object,
   // and also the address to send validator/coins to during withdraws.
   optional string address = 2;
 
@@ -307,8 +307,8 @@ message StakingPool {
   // `Some(<epoch_number>)` if in-active, and it was de-activated at epoch `<epoch_number>`.
   optional uint64 deactivation_epoch = 3;
 
-  // The total number of SUI tokens in this pool, including the SUI in the rewards_pool, as well as in all the principal
-  // in the `StakedSui` object, updated at epoch boundaries.
+  // The total number of RTD tokens in this pool, including the RTD in the rewards_pool, as well as in all the principal
+  // in the `StakedRtd` object, updated at epoch boundaries.
   optional uint64 rtd_balance = 4;
 
   // The epoch stake rewards will be added here at the end of each epoch.
@@ -329,7 +329,7 @@ message StakingPool {
   optional uint64 pending_stake = 8;
 
   // Pending stake withdrawn during the current epoch, emptied at epoch boundaries.
-  // This includes both the principal and rewards SUI withdrawn.
+  // This includes both the principal and rewards RTD withdrawn.
   optional uint64 pending_total_rtd_withdraw = 9;
 
   // Pending pool token withdrawn during the current epoch, emptied at epoch boundaries.

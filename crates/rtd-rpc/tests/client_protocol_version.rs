@@ -1,4 +1,4 @@
-//! Integration tests for the `x-sui-client-protocol-version` request header.
+//! Integration tests for the `x-rtd-client-protocol-version` request header.
 
 use proto::ledger_service_server::LedgerService;
 use proto::ledger_service_server::LedgerServiceServer;

@@ -1,8 +1,8 @@
-//! GraphQL client for the [Sui] blockchain.
+//! GraphQL client for the [Rtd] blockchain.
 //!
-//! [Sui]: https://sui.io
+//! [Rtd]: https://sui.io
 //!
-//! This crate provides a typed GraphQL client for Sui's GraphQL API with
+//! This crate provides a typed GraphQL client for Rtd's GraphQL API with
 //! automatic BCS deserialization and pagination support.
 //!
 //! # Quick Start
@@ -57,7 +57,7 @@
 //! response type that implements [`serde::de::DeserializeOwned`]. The
 //! [`rtd-graphql-macros`] crate provides `graphql_query!` to validate the
 //! query string and `#[derive(Response)]` to generate the response
-//! deserialization code, both checked against the Sui GraphQL schema at
+//! deserialization code, both checked against the Rtd GraphQL schema at
 //! compile time.
 //!
 //! [`rtd-graphql-macros`]: https://docs.rs/rtd-graphql-macros

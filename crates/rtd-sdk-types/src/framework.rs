@@ -1,4 +1,4 @@
-//! Rust definitions of move/sui framework types.
+//! Rust definitions of move/rtd framework types.
 
 use super::Address;
 use super::Object;
@@ -82,7 +82,7 @@ impl<'a> Coin<'a> {
 /// event_idx)` only; the per-event digest is not part of the comparison since
 /// the positional tuple already uniquely identifies an event.
 ///
-/// Mirrors `sui::accumulator_settlement::EventCommitment` on the Move side.
+/// Mirrors `rtd::accumulator_settlement::EventCommitment` on the Move side.
 ///
 /// [`Event`]: crate::Event
 ///
@@ -137,7 +137,7 @@ impl Ord for EventCommitment {
 /// checkpoint, so [`checkpoint_seq`] strictly identifies which checkpoint the
 /// head reflects.
 ///
-/// Mirrors `sui::accumulator_settlement::EventStreamHead`.
+/// Mirrors `rtd::accumulator_settlement::EventStreamHead`.
 ///
 /// [`checkpoint_seq`]: Self::checkpoint_seq
 ///
@@ -169,7 +169,7 @@ pub struct EventStreamHead {
 ///
 /// The framework stores each stream's head as a dynamic field on the
 /// accumulator root object (`0xacc`). The field is keyed by
-/// `sui::accumulator::Key<sui::accumulator_settlement::EventStreamHead>`,
+/// `rtd::accumulator::Key<rtd::accumulator_settlement::EventStreamHead>`,
 /// with the `owner` field of `Key` set to the stream id. This helper
 /// reproduces that derivation so a client can fetch the head via an OCS
 /// inclusion proof anchored to a verified checkpoint.
@@ -183,7 +183,7 @@ pub struct EventStreamHead {
 /// use rtd_sdk_types::framework::derive_event_stream_head_object_id;
 ///
 /// // Pinned interop vector cross-verified against
-/// // `sui_types::accumulator_root::derive_event_stream_head_object_id`.
+/// // `rtd_types::accumulator_root::derive_event_stream_head_object_id`.
 /// let stream_id = Address::ZERO;
 /// let object_id = derive_event_stream_head_object_id(stream_id);
 /// assert_eq!(
@@ -200,7 +200,7 @@ pub fn derive_event_stream_head_object_id(stream_id: Address) -> Address {
     // Parent: the accumulator root object at `0xacc`.
     let accumulator_root = const { Address::from_static("0xacc") };
 
-    // Value type: `sui::accumulator_settlement::EventStreamHead`. Captured
+    // Value type: `rtd::accumulator_settlement::EventStreamHead`. Captured
     // inline rather than via a dedicated constant since this is the only
     // call site that needs it.
     let value_type = StructTag::new(
@@ -210,7 +210,7 @@ pub fn derive_event_stream_head_object_id(stream_id: Address) -> Address {
         vec![],
     );
 
-    // Key type: `sui::accumulator::Key<EventStreamHead>`.
+    // Key type: `rtd::accumulator::Key<EventStreamHead>`.
     let key_type_tag: TypeTag = StructTag::new(
         Address::TWO,
         Identifier::from_static("accumulator"),
@@ -369,7 +369,7 @@ impl std::error::Error for ApplyStreamError {}
 ///
 /// The MMR fold matches the on-chain Move implementation byte-for-byte —
 /// see `test_mmr_digest_compat_with_rust` under
-/// `sui-framework/sources/accumulator_settlement.move`. Any divergence
+/// `rtd-framework/sources/accumulator_settlement.move`. Any divergence
 /// here breaks reconciliation against fetched [`EventStreamHead`]
 /// objects.
 #[cfg(feature = "unstable")]
@@ -458,7 +458,7 @@ mod test {
     use super::*;
 
     // Pinned BCS encoding of an `EventCommitment`. The shape must agree with
-    // `sui::accumulator_settlement::EventCommitment` upstream byte-for-byte,
+    // `rtd::accumulator_settlement::EventCommitment` upstream byte-for-byte,
     // since this is what the framework hashes to produce the per-checkpoint
     // merkle root.
     #[test]
@@ -549,7 +549,7 @@ mod test {
     }
 
     // Cross-implementation pin: the expected merkle root was captured by
-    // running `sui_types::accumulator_root::build_event_merkle_root`
+    // running `rtd_types::accumulator_root::build_event_merkle_root`
     // upstream on the same three commitments. A regression in either the
     // `EventCommitment` BCS shape or the underlying merkle tree
     // construction (leaf/inner prefix, padding, hash function) would shift
@@ -597,7 +597,7 @@ mod test {
 
     // Cross-implementation pin: each `(stream_id, object_id)` pair was
     // captured by running upstream's
-    // `sui_types::accumulator_root::derive_event_stream_head_object_id`
+    // `rtd_types::accumulator_root::derive_event_stream_head_object_id`
     // directly on the listed stream id. The derivation composes
     // `Address::derive_dynamic_child_id` (validated against the Move-side
     // snapshot test) with a fixed `StructTag`, so a regression here would
@@ -658,7 +658,7 @@ mod test {
 
     // Load-bearing interop pin against the Move test
     // `test_mmr_digest_compat_with_rust` in
-    // `sui-framework/sources/accumulator_settlement.move`. Inserting
+    // `rtd-framework/sources/accumulator_settlement.move`. Inserting
     // `U256::from(50..58)` as eight successive carries must collapse to a
     // single peak at level 3 with the exact decimal value below; the lower
     // three slots are zeroed. Any divergence in the carry-propagation
@@ -700,7 +700,7 @@ mod test {
     // End-to-end interop pin: feed a 3-commitment batch through
     // `apply_stream_updates` starting from an empty head and compare to
     // the `EventStreamHead` produced by
-    // `sui_light_client::authenticated_events::mmr::apply_stream_updates`
+    // `rtd_light_client::authenticated_events::mmr::apply_stream_updates`
     // upstream on the identical input.
     #[test]
     fn apply_stream_updates_single_batch_matches_upstream() {

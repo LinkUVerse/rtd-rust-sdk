@@ -1,6 +1,6 @@
 use rtd_sdk_types::Digest;
 
-/// Extension trait used to facilitate retrieval of Sui specific data from responses
+/// Extension trait used to facilitate retrieval of Rtd specific data from responses
 pub trait ResponseExt: sealed::Sealed {
     fn chain_id(&self) -> Option<Digest>;
     fn chain(&self) -> Option<&str>;

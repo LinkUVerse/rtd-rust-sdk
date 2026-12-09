@@ -985,7 +985,7 @@ pub enum Input {
     Receiving(ObjectReference),
 
     /// Reservation to withdraw balance from a funds accumulator. This will be converted into a
-    /// `sui::funds_accumulator::Withdrawal` struct and passed into Move.
+    /// `rtd::funds_accumulator::Withdrawal` struct and passed into Move.
     /// It is allowed to have multiple withdraw arguments even for the same funds type.
     FundsWithdrawal(FundsWithdrawal),
 }

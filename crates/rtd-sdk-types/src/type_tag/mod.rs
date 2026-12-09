@@ -269,25 +269,25 @@ impl StructTag {
         &self.type_params
     }
 
-    /// Returns the struct tag for the native SUI token (without the Coin wrapper).
-    /// This represents `0x2::sui::SUI`.
-    pub fn sui() -> Self {
+    /// Returns the struct tag for the native RTD token (without the Coin wrapper).
+    /// This represents `0x2::rtd::RTD`.
+    pub fn rtd() -> Self {
         Self {
             address: Address::TWO,
-            module: Identifier::new("sui").unwrap(),
-            name: Identifier::new("SUI").unwrap(),
+            module: Identifier::new("rtd").unwrap(),
+            name: Identifier::new("RTD").unwrap(),
             type_params: vec![],
         }
     }
 
-    /// Returns the struct tag for SUI wrapped in a Coin.
-    /// This represents `0x2::coin::Coin<0x2::sui::SUI>`.
+    /// Returns the struct tag for RTD wrapped in a Coin.
+    /// This represents `0x2::coin::Coin<0x2::rtd::RTD>`.
     pub fn gas_coin() -> Self {
-        Self::coin(Self::sui().into())
+        Self::coin(Self::rtd().into())
     }
 
     /// Wraps any type tag in a Coin type.
-    /// For example, `coin(TypeTag::sui())` returns `0x2::coin::Coin<0x2::sui::SUI>`.
+    /// For example, `coin(TypeTag::rtd())` returns `0x2::coin::Coin<0x2::rtd::RTD>`.
     pub fn coin(type_tag: TypeTag) -> Self {
         Self {
             address: Address::TWO,
@@ -297,11 +297,11 @@ impl StructTag {
         }
     }
 
-    pub fn staked_sui() -> Self {
+    pub fn staked_rtd() -> Self {
         Self {
             address: Address::THREE,
             module: Identifier::new("staking_pool").unwrap(),
-            name: Identifier::new("StakedSui").unwrap(),
+            name: Identifier::new("StakedRtd").unwrap(),
             type_params: vec![],
         }
     }
@@ -398,8 +398,8 @@ impl StructTag {
     #[cfg(feature = "serde")]
     pub(crate) fn is_gas(&self) -> bool {
         self.address() == &Address::TWO
-            && self.module() == "sui"
-            && self.name() == "SUI"
+            && self.module() == "rtd"
+            && self.name() == "RTD"
             && self.type_params().is_empty()
     }
 }

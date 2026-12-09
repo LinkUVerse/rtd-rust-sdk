@@ -111,7 +111,7 @@ impl Client {
     /// balancer. If the lookup in step 2 reaches a node that is behind `C` and
     /// misses a transaction committed at or before `C`, the stream never sees
     /// it and the call ends in [`ExecuteAndWaitError::CheckpointTimeout`].
-    /// Sending `C` as the `x-sui-min-checkpoint` floor on these requests closes
+    /// Sending `C` as the `x-rtd-min-checkpoint` floor on these requests closes
     /// that gap on servers that enforce it; this method does not send it yet.
     #[allow(clippy::result_large_err)]
     pub async fn execute_transaction_and_wait_for_checkpoint(

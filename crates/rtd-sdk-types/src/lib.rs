@@ -1,10 +1,10 @@
-//! Core type definitions for the [Sui] blockchain.
+//! Core type definitions for the [Rtd] blockchain.
 //!
-//! [Sui] is a next-generation smart contract platform with high throughput, low latency, and an
+//! [Rtd] is a next-generation smart contract platform with high throughput, low latency, and an
 //! asset-oriented programming model powered by the Move programming language. This crate provides
-//! type definitions for working with the data that makes up the [Sui] blockchain.
+//! type definitions for working with the data that makes up the [Rtd] blockchain.
 //!
-//! [Sui]: https://sui.io
+//! [Rtd]: https://sui.io
 //!
 //! # Feature flags
 //!
@@ -36,7 +36,7 @@
 //! # BCS
 //!
 //! [BCS] is the serialization format used to represent the state of the blockchain and is used
-//! extensively throughout the Sui ecosystem. In particular the BCS format is leveraged because it
+//! extensively throughout the Rtd ecosystem. In particular the BCS format is leveraged because it
 //! _"guarantees canonical serialization, meaning that for any given data type, there is a
 //! one-to-one correspondence between in-memory values and valid byte representations."_ One
 //! benefit of this property of having a canonical serialized representation is to allow different
@@ -44,10 +44,10 @@
 //! importantly define a deterministic representation for hashing and signing.
 //!
 //! This library strives to guarantee that the types defined are fully BCS-compatible with the data
-//! that the network produces. The one caveat to this would be that as the Sui protocol evolves,
+//! that the network produces. The one caveat to this would be that as the Rtd protocol evolves,
 //! new type variants are added and older versions of this library may not support those newly
 //! added variants. The expectation is that the most recent release of this library will support
-//! new variants and types as they are released to Sui's `testnet` network.
+//! new variants and types as they are released to Rtd's `testnet` network.
 //!
 //! See the documentation for the various types defined by this crate for a specification of their
 //! BCS serialized representation which will be defined using ABNF notation as described by

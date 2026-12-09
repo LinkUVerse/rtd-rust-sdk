@@ -4,7 +4,7 @@ use base64ct::Base64;
 use base64ct::Encoding;
 use rtd_graphql_macros::Response;
 use rtd_graphql_macros::graphql_query;
-use rtd_rpc::proto::sui::rpc::v2::BalanceChange;
+use rtd_rpc::proto::rtd::rpc::v2::BalanceChange;
 use rtd_sdk_types::Transaction;
 use rtd_sdk_types::TransactionEffects;
 use rtd_sdk_types::UserSignature;

@@ -69,7 +69,7 @@ pub enum TransactionStreamStart {
     Checkpoint(u64),
     /// Starts strictly after this server-validated opaque cursor. The stream lists one match after
     /// `cursor` to learn a position, delivers that List frame, and continues from it as
-    /// [`Self::ResumeAt`] does, one List request later. A server that rejects `cursor`, as sui 1.84
+    /// [`Self::ResumeAt`] does, one List request later. A server that rejects `cursor`, as rtd 1.84
     /// and later do for a cursor minted without a position, ends the stream with its error; a List
     /// frame without `cursor_position` ends it with `DataLoss`.
     #[deprecated(
@@ -100,7 +100,7 @@ pub enum EventStreamStart {
     Checkpoint(u64),
     /// Starts strictly after this server-validated opaque cursor. The stream lists one match after
     /// `cursor` to learn a position, delivers that List frame, and continues from it as
-    /// [`Self::ResumeAt`] does, one List request later. A server that rejects `cursor`, as sui 1.84
+    /// [`Self::ResumeAt`] does, one List request later. A server that rejects `cursor`, as rtd 1.84
     /// and later do for a cursor minted without a position, ends the stream with its error; a List
     /// frame without `cursor_position` ends it with `DataLoss`.
     #[deprecated(

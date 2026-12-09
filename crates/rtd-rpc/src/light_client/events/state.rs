@@ -304,7 +304,7 @@ where
 ///
 /// The framework stores each stream head as the value of a dynamic
 /// field on the accumulator root object. The Move-side type is
-/// `sui::dynamic_field::Field<sui::accumulator::Key<EventStreamHead>,
+/// `rtd::dynamic_field::Field<rtd::accumulator::Key<EventStreamHead>,
 /// EventStreamHead>`, which BCS-serializes as:
 ///
 /// ```text

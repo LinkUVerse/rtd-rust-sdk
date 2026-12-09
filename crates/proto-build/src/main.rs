@@ -62,12 +62,12 @@ fn main() {
         .build_client(true)
         .build_server(true)
         .bytes(".")
-        .boxed(".sui.rpc.v2.Input.literal")
-        .boxed(".sui.rpc.v2.Epoch.system_state")
+        .boxed(".rtd.rpc.v2.Input.literal")
+        .boxed(".rtd.rpc.v2.Epoch.system_state")
         .boxed("json")
-        .boxed(".sui.rpc.v2.Object.display")
-        .message_attribute(".sui.rpc", "#[non_exhaustive]")
-        .enum_attribute(".sui.rpc", "#[non_exhaustive]")
+        .boxed(".rtd.rpc.v2.Object.display")
+        .message_attribute(".rtd.rpc", "#[non_exhaustive]")
+        .enum_attribute(".rtd.rpc", "#[non_exhaustive]")
         // prost-build refuses to derive Eq and Hash for any message with a
         // repeated message-typed field, even when the element type is
         // eligible, and its eligibility computation ignores manually added
@@ -75,19 +75,19 @@ fn main() {
         // ListDynamicFieldsRequest derived both traits before they gained
         // their filter fields, so derive them explicitly (along with the
         // filter types their derives depend on) to keep their API compatible.
-        .type_attribute(".sui.rpc.v2.TransactionFilter", "#[derive(Eq, Hash)]")
-        .type_attribute(".sui.rpc.v2.TransactionTerm", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.TransactionFilter", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.TransactionTerm", "#[derive(Eq, Hash)]")
         .type_attribute(
-            ".sui.rpc.v2.SubscribeCheckpointsRequest",
+            ".rtd.rpc.v2.SubscribeCheckpointsRequest",
             "#[derive(Eq, Hash)]",
         )
-        .type_attribute(".sui.rpc.v2.ObjectFilter", "#[derive(Eq, Hash)]")
-        .type_attribute(".sui.rpc.v2.ObjectTerm", "#[derive(Eq, Hash)]")
-        .type_attribute(".sui.rpc.v2.ListOwnedObjectsRequest", "#[derive(Eq, Hash)]")
-        .type_attribute(".sui.rpc.v2.DynamicFieldFilter", "#[derive(Eq, Hash)]")
-        .type_attribute(".sui.rpc.v2.DynamicFieldTerm", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.ObjectFilter", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.ObjectTerm", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.ListOwnedObjectsRequest", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.DynamicFieldFilter", "#[derive(Eq, Hash)]")
+        .type_attribute(".rtd.rpc.v2.DynamicFieldTerm", "#[derive(Eq, Hash)]")
         .type_attribute(
-            ".sui.rpc.v2.ListDynamicFieldsRequest",
+            ".rtd.rpc.v2.ListDynamicFieldsRequest",
             "#[derive(Eq, Hash)]",
         )
         .btree_map(".")

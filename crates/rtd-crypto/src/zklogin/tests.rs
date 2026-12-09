@@ -7,7 +7,7 @@ use rtd_sdk_types::SimpleSignature;
 use rtd_sdk_types::ZkLoginAuthenticator;
 use rtd_sdk_types::ZkLoginInputs;
 
-use crate::SuiVerifier;
+use crate::RtdVerifier;
 use crate::ed25519::Ed25519PrivateKey;
 
 use super::*;
@@ -182,14 +182,14 @@ fn pinned_circuit_proof_material() -> (ZkloginVerifier, ZkLoginInputs, ZkLoginIn
     verifier.jwks_mut().insert(
         JwkId {
             iss: "https://oauth.sui.io".to_string(),
-            kid: "sui-key-id".to_string(),
+            kid: "rtd-key-id".to_string(),
         },
         v1_jwk,
     );
     verifier.jwks_mut().insert(
         JwkId {
             iss: "https://jwt-tester.mystenlabs.com".to_string(),
-            kid: "sui-key-id-8192".to_string(),
+            kid: "rtd-key-id-8192".to_string(),
         },
         v2_jwk,
     );
@@ -276,13 +276,13 @@ fn zklogin_all_inputs_hash_matches_fastcrypto() {
     for (inputs, (iss, kid), version, expected) in [
         (
             &v1_inputs,
-            ("https://oauth.sui.io", "sui-key-id"),
+            ("https://oauth.sui.io", "rtd-key-id"),
             CircuitVersion::V1,
             "10694871766605632598609552840913903724536924605230723954224229765332817156326",
         ),
         (
             &v2_inputs,
-            ("https://jwt-tester.mystenlabs.com", "sui-key-id-8192"),
+            ("https://jwt-tester.mystenlabs.com", "rtd-key-id-8192"),
             CircuitVersion::V2,
             "578543552377868609337700892750585372402246557338687807093764998910511040182",
         ),

@@ -159,10 +159,10 @@ pub struct AddressAliasesVersion {
     #[prost(uint64, optional, tag = "1")]
     pub version: ::core::option::Option<u64>,
 }
-/// A header for a checkpoint on the Sui blockchain.
+/// A header for a checkpoint on the Rtd blockchain.
 ///
-/// On the Sui network, checkpoints define the history of the blockchain. They are quite similar to
-/// the concept of blocks used by other blockchains like Bitcoin or Ethereum. The Sui blockchain,
+/// On the Rtd network, checkpoints define the history of the blockchain. They are quite similar to
+/// the concept of blocks used by other blockchains like Bitcoin or Ethereum. The Rtd blockchain,
 /// however, forms checkpoints after transaction execution has already happened to provide a
 /// certified history of the chain, instead of being formed before execution.
 ///
@@ -269,7 +269,7 @@ pub mod checkpoint_commitment {
     pub enum CheckpointCommitmentKind {
         Unknown = 0,
         /// An elliptic curve multiset hash attesting to the set of objects that
-        /// comprise the live state of the Sui blockchain.
+        /// comprise the live state of the Rtd blockchain.
         EcmhLiveObjectSet = 1,
         /// Digest of the checkpoint artifacts.
         CheckpointArtifacts = 2,
@@ -731,7 +731,7 @@ pub struct Epoch {
     /// The committee governing this epoch.
     #[prost(message, optional, tag = "2")]
     pub committee: ::core::option::Option<ValidatorCommittee>,
-    /// Snapshot of Sui's SystemState (`0x3::sui_system::SystemState`) at the
+    /// Snapshot of Rtd's SystemState (`0x3::rtd_system::SystemState`) at the
     /// beginning of the epoch, except for the current epoch (see
     /// `GetEpochRequest.epoch`). For the current epoch, fullnodes return their
     /// live state; kv-rpc returns the state at the highest checkpoint it has
@@ -782,7 +782,7 @@ pub struct Epoch {
     /// is.
     #[prost(bool, optional, tag = "12")]
     pub ended_in_safe_mode: ::core::option::Option<bool>,
-    /// Totals from the `0x3::sui_system_state_inner::SystemEpochInfoEvent`
+    /// Totals from the `0x3::rtd_system_state_inner::SystemEpochInfoEvent`
     /// emitted when this epoch ended. Set only when `last_checkpoint` is, and
     /// unset if the epoch ended in safe mode.
     #[prost(message, optional, tag = "13")]
@@ -830,7 +830,7 @@ pub struct SystemEpochInfo {
     #[prost(uint64, optional, tag = "9")]
     pub leftover_storage_fund_inflow: ::core::option::Option<u64>,
 }
-/// Error reasons in the `sui.io` error domain, used as the `reason` of a
+/// Error reasons in the `rtd.io` error domain, used as the `reason` of a
 /// `google.rpc.ErrorInfo` or of a `google.rpc.BadRequest.FieldViolation`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -838,7 +838,7 @@ pub enum ErrorReason {
     Unknown = 0,
     FieldInvalid = 1,
     FieldMissing = 2,
-    /// Gas selection could not find enough SUI to cover the gas budget.
+    /// Gas selection could not find enough RTD to cover the gas budget.
     /// `SimulateTransaction` returns this with `INVALID_ARGUMENT`. Gas selection
     /// runs only when `do_gas_selection` is set, `checks` is not `DISABLED`, and
     /// the transaction has no gas payment objects. When the server estimates the
@@ -853,7 +853,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "INSUFFICIENT_GAS_BALANCE",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "owner": "0x0000000000000000000000000000000000000000000000000000000000000123",
     ///      "requiredBudget": "8924024",
@@ -876,12 +876,12 @@ pub enum ErrorReason {
     ///   worth `requiredBudget` covers that increase unless `coinBalance` is
     ///   less than the cost of loading one coin; a new coin worth only
     ///   `requiredBudget` minus `coinBalance` can fall short.
-    /// * `coinBalance`: total of the gas owner's `Coin<SUI>` objects considered
+    /// * `coinBalance`: total of the gas owner's `Coin<RTD>` objects considered
     ///   by gas selection: owned, non-consensus coins not already used as
     ///   transaction inputs, largest first, up to the protocol's maximum number
     ///   of gas payment objects.
-    /// * `addressBalance`: the gas owner's SUI address balance remaining after
-    ///   the transaction's own explicit SUI withdrawals from the gas owner; "0"
+    /// * `addressBalance`: the gas owner's RTD address balance remaining after
+    ///   the transaction's own explicit RTD withdrawals from the gas owner; "0"
     ///   if there is none.
     ///
     /// The two balances are reported separately because they combine
@@ -913,7 +913,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "TRANSACTION_EXECUTION_FAILED",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "kind": "MOVE_ABORT",
     ///      "command": "0"
@@ -975,7 +975,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "ABOVE_LATEST_AVAILABLE",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "bound": "cursor",
     ///      "requestedCheckpoint": "1205",
@@ -1049,7 +1049,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "BELOW_EARLIEST_AVAILABLE",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "lowestAvailableCheckpoint": "5000"
     ///    }
@@ -1077,7 +1077,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "OBJECT_REMOVED",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "removedVersion": "42",
     ///      "removalKind": "DELETED"
@@ -1102,7 +1102,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "NOT_SERVED_HERE",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "cause": "no_rpc_indexes"
     ///    }
@@ -1116,7 +1116,7 @@ pub enum ErrorReason {
     ///   "disabled_by_config" (its configuration turns the method or this kind
     ///   of request off) or "uncertified_live_state" (its live state includes
     ///   data the network has not certified yet, so it cannot serve the request
-    ///   at the requested finality level; send `x-sui-finality-level: executed`,
+    ///   at the requested finality level; send `x-rtd-finality-level: executed`,
     ///   or use a server whose live state is certified). More causes may be
     ///   added.
     NotServedHere = 8,
@@ -1129,7 +1129,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "NOT_READY",
-    ///    "domain": "sui.io",
+    ///    "domain": "rtd.io",
     ///    "metadata": {
     ///      "cause": "restore_backfill"
     ///    }
@@ -1164,7 +1164,7 @@ pub enum ErrorReason {
     ///
     /// ```text
     /// { "reason": "VERSION_NOT_RETAINED",
-    ///    "domain": "sui.io"
+    ///    "domain": "rtd.io"
     /// }
     /// ```
     ///
@@ -1284,7 +1284,7 @@ pub struct ExecutedTransaction {
     ///
     /// This field might be empty, even if it was explicitly requested, if the
     /// transaction didn't produce any events.
-    /// `sui.types.TransactionEffects.events_digest` is populated if the
+    /// `rtd.types.TransactionEffects.events_digest` is populated if the
     /// transaction produced any events.
     #[prost(message, optional, tag = "5")]
     pub events: ::core::option::Option<TransactionEvents>,
@@ -1369,7 +1369,7 @@ pub mod execution_error {
         /// Publish error, non-zero address.
         /// The modules in the package must have their self-addresses set to zero.
         PublishErrorNonZeroAddress = 10,
-        /// Sui Move bytecode verification error.
+        /// Rtd Move bytecode verification error.
         RtdMoveVerificationError = 11,
         /// Error from a non-abort instruction.
         /// Possible causes:
@@ -1418,7 +1418,7 @@ pub mod execution_error {
         WrittenObjectsTooLarge = 29,
         /// Certificate is on the deny list.
         CertificateDenied = 30,
-        /// Sui Move bytecode verification timed out.
+        /// Rtd Move bytecode verification timed out.
         RtdMoveVerificationTimedout = 31,
         /// The requested consensus object operation is not allowed.
         ConsensusObjectOperationNotAllowed = 32,
@@ -4624,7 +4624,7 @@ pub mod ledger_service_server {
 pub struct Package {
     /// The PackageId of this package
     ///
-    /// A package's `storage_id` is the Sui ObjectId of the package on-chain.
+    /// A package's `storage_id` is the Rtd ObjectId of the package on-chain.
     /// Outside of system packages the `storage_id` for every package version is
     /// different.
     #[prost(string, optional, tag = "1")]
@@ -6018,9 +6018,9 @@ pub mod move_package_service_server {
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LookupNameRequest {
-    /// Required. The SuiNS name to lookup.
+    /// Required. The RtdNS name to lookup.
     ///
-    /// Supports both `@name` as well as `name.sui` formats.
+    /// Supports both `@name` as well as `name.rtd` formats.
     #[prost(string, optional, tag = "1")]
     pub name: ::core::option::Option<::prost::alloc::string::String>,
 }
@@ -6038,7 +6038,7 @@ pub struct ReverseLookupNameRequest {
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ReverseLookupNameResponse {
-    /// The record for the SuiNS name linked to the requested address
+    /// The record for the RtdNS name linked to the requested address
     #[prost(message, optional, tag = "1")]
     pub record: ::core::option::Option<NameRecord>,
 }
@@ -6050,7 +6050,7 @@ pub struct NameRecord {
     /// `Field<Domain,NameRecord>`.
     #[prost(string, optional, tag = "1")]
     pub id: ::core::option::Option<::prost::alloc::string::String>,
-    /// The SuiNS name of this record
+    /// The RtdNS name of this record
     #[prost(string, optional, tag = "2")]
     pub name: ::core::option::Option<::prost::alloc::string::String>,
     /// The ID of the `RegistrationNFT` assigned to this record.
@@ -6458,7 +6458,7 @@ pub mod name_service_server {
         const NAME: &'static str = SERVICE_NAME;
     }
 }
-/// An object on the Sui blockchain.
+/// An object on the Rtd blockchain.
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Object {
     /// This Object serialized as BCS.
@@ -6498,7 +6498,7 @@ pub struct Object {
     /// The digest of the transaction that created or last mutated this object
     #[prost(string, optional, tag = "10")]
     pub previous_transaction: ::core::option::Option<::prost::alloc::string::String>,
-    /// The amount of SUI to rebate if this object gets deleted.
+    /// The amount of RTD to rebate if this object gets deleted.
     /// This number is re-calculated each time the object is mutated based on
     /// the present storage gas price.
     #[prost(uint64, optional, tag = "11")]
@@ -7166,7 +7166,7 @@ pub struct ValidatorAggregatedSignature {
     #[prost(bytes = "bytes", optional, tag = "3")]
     pub bitmap: ::core::option::Option<::prost::bytes::Bytes>,
 }
-/// Flag use to disambiguate the signature schemes supported by Sui.
+/// Flag use to disambiguate the signature schemes supported by Rtd.
 ///
 /// Note: the enum values defined by this proto message exactly match their
 /// expected BCS serialized values when serialized as a u8. See
@@ -7614,7 +7614,7 @@ pub struct GetCoinInfoResponse {
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CoinMetadata {
     /// ObjectId of the `0x2::coin::CoinMetadata` object or
-    /// 0x2::sui::coin_registry::Currency object (when registered with CoinRegistry).
+    /// 0x2::rtd::coin_registry::Currency object (when registered with CoinRegistry).
     #[prost(string, optional, tag = "1")]
     pub id: ::core::option::Option<::prost::alloc::string::String>,
     /// Number of decimal places to coin uses.
@@ -7830,10 +7830,10 @@ pub mod regulated_coin_metadata {
 /// Request message for `LiveDataService.GetBalance`.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GetBalanceRequest {
-    /// Required. The owner's Sui address.
+    /// Required. The owner's Rtd address.
     #[prost(string, optional, tag = "1")]
     pub owner: ::core::option::Option<::prost::alloc::string::String>,
-    /// Required. The type names for the coin (e.g., 0x2::sui::SUI).
+    /// Required. The type names for the coin (e.g., 0x2::rtd::RTD).
     #[prost(string, optional, tag = "2")]
     pub coin_type: ::core::option::Option<::prost::alloc::string::String>,
     /// Optional. Read the balance at the end of this checkpoint, within the
@@ -7891,7 +7891,7 @@ pub struct BatchGetBalancesResponse {
 /// Request message for `LiveDataService.ListBalances`.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ListBalancesRequest {
-    /// Required. The owner's Sui address.
+    /// Required. The owner's Rtd address.
     #[prost(string, optional, tag = "1")]
     pub owner: ::core::option::Option<::prost::alloc::string::String>,
     /// The maximum number of balance entries to return. The service may return fewer than this value.
@@ -7990,7 +7990,7 @@ pub struct ListBalancesResponse {
 /// Balance information for a specific coin type.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Balance {
-    /// The type of the coin (e.g., 0x2::sui::SUI).
+    /// The type of the coin (e.g., 0x2::rtd::RTD).
     #[prost(string, optional, tag = "1")]
     pub coin_type: ::core::option::Option<::prost::alloc::string::String>,
     /// The total balance of `coin_type` in its smallest unit.
@@ -10050,7 +10050,7 @@ pub struct MoveTable {
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StakeSubsidy {
-    /// Balance of SUI set aside for stake subsidies that will be drawn down over time.
+    /// Balance of RTD set aside for stake subsidies that will be drawn down over time.
     #[prost(uint64, optional, tag = "1")]
     pub balance: ::core::option::Option<u64>,
     /// Count of the number of times stake subsidies have been distributed.
@@ -10105,9 +10105,9 @@ pub struct ValidatorSet {
     /// pointing to `active_validators`.
     #[prost(uint64, repeated, tag = "4")]
     pub pending_removals: ::prost::alloc::vec::Vec<u64>,
-    /// Mappings from staking pool's ID to the sui address of a validator.
+    /// Mappings from staking pool's ID to the rtd address of a validator.
     ///
-    /// key: address (staking pool Id), value: address (sui address of the validator)
+    /// key: address (staking pool Id), value: address (rtd address of the validator)
     #[prost(message, optional, tag = "5")]
     pub staking_pool_mappings: ::core::option::Option<MoveTable>,
     /// Mapping from a staking pool ID to the inactive validator that has that pool as its staking pool.
@@ -10123,7 +10123,7 @@ pub struct ValidatorSet {
     /// When the candidate has met the min stake requirement, they can call `request_add_validator` to
     /// officially add them to the active validator set `active_validators` next epoch.
     ///
-    /// key: address (sui address of the validator), value: 0x3::validator_wrapper::ValidatorWrapper
+    /// key: address (rtd address of the validator), value: 0x3::validator_wrapper::ValidatorWrapper
     #[prost(message, optional, tag = "7")]
     pub validator_candidates: ::core::option::Option<MoveTable>,
     /// Table storing the number of epochs during which a validator's stake has been below the low stake threshold.
@@ -10144,7 +10144,7 @@ pub struct Validator {
     /// A unique human-readable name of this validator.
     #[prost(string, optional, tag = "1")]
     pub name: ::core::option::Option<::prost::alloc::string::String>,
-    /// The Sui Address of the validator. This is the sender that created the Validator object,
+    /// The Rtd Address of the validator. This is the sender that created the Validator object,
     /// and also the address to send validator/coins to during withdraws.
     #[prost(string, optional, tag = "2")]
     pub address: ::core::option::Option<::prost::alloc::string::String>,
@@ -10248,8 +10248,8 @@ pub struct StakingPool {
     /// `Some(<epoch_number>)` if in-active, and it was de-activated at epoch `<epoch_number>`.
     #[prost(uint64, optional, tag = "3")]
     pub deactivation_epoch: ::core::option::Option<u64>,
-    /// The total number of SUI tokens in this pool, including the SUI in the rewards_pool, as well as in all the principal
-    /// in the `StakedSui` object, updated at epoch boundaries.
+    /// The total number of RTD tokens in this pool, including the RTD in the rewards_pool, as well as in all the principal
+    /// in the `StakedRtd` object, updated at epoch boundaries.
     #[prost(uint64, optional, tag = "4")]
     pub rtd_balance: ::core::option::Option<u64>,
     /// The epoch stake rewards will be added here at the end of each epoch.
@@ -10270,7 +10270,7 @@ pub struct StakingPool {
     #[prost(uint64, optional, tag = "8")]
     pub pending_stake: ::core::option::Option<u64>,
     /// Pending stake withdrawn during the current epoch, emptied at epoch boundaries.
-    /// This includes both the principal and rewards SUI withdrawn.
+    /// This includes both the principal and rewards RTD withdrawn.
     #[prost(uint64, optional, tag = "9")]
     pub pending_total_rtd_withdraw: ::core::option::Option<u64>,
     /// Pending pool token withdrawn during the current epoch, emptied at epoch boundaries.
@@ -11172,7 +11172,7 @@ pub struct SimulateTransactionRequest {
     pub checks: ::core::option::Option<i32>,
     /// Perform gas selection based on a budget estimation and include the
     /// selected gas payment and budget in the response. If selection fails
-    /// because the gas owner lacks enough SUI to cover the budget, the returned
+    /// because the gas owner lacks enough RTD to cover the budget, the returned
     /// error carries a `google.rpc.ErrorInfo` with reason
     /// `INSUFFICIENT_GAS_BALANCE`, or `TRANSACTION_EXECUTION_FAILED` if the
     /// transaction also fails while estimating the budget (see `ErrorReason`).

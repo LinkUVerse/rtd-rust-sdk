@@ -11,7 +11,7 @@
 /// ```
 ///
 /// Due to historical reasons, even though a min-sig `Bls12381PublicKey` has a fixed-length of 96,
-/// Sui's binary representation of a min-sig `Bls12381PublicKey` is prefixed with its length
+/// Rtd's binary representation of a min-sig `Bls12381PublicKey` is prefixed with its length
 /// meaning its serialized binary form (in bcs) is 97 bytes long vs a more compact 96 bytes.
 #[derive(Clone, Copy, Hash, PartialEq, Eq, PartialOrd, Ord)]
 #[cfg_attr(

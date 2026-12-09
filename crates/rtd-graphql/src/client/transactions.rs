@@ -11,7 +11,7 @@ use crate::error::Error;
 use crate::scalars::DateTime;
 
 /// A balance change from a transaction (re-exported from rtd-rpc).
-pub use rtd_rpc::proto::sui::rpc::v2::BalanceChange;
+pub use rtd_rpc::proto::rtd::rpc::v2::BalanceChange;
 
 /// A transaction response containing the transaction data and its effects.
 ///

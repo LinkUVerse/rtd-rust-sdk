@@ -7,7 +7,7 @@
 ///     3. [enum AppId] (what application that the signature refers to).
 ///
 /// The serialization of an Intent is a 3-byte array where each field is represented by a byte and
-/// it is prepended onto a message before it is signed in Sui.
+/// it is prepended onto a message before it is signed in Rtd.
 ///
 /// # BCS
 ///
@@ -102,7 +102,7 @@ pub enum IntentVersion {
 #[repr(u8)]
 #[non_exhaustive]
 pub enum IntentAppId {
-    Sui = 0,
+    Rtd = 0,
     Narwhal = 1,
     Consensus = 2,
 }

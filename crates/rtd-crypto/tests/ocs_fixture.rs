@@ -1,5 +1,5 @@
 //! Known-answer test for BLS aggregate-signature verification on a real
-//! Sui checkpoint summary.
+//! Rtd checkpoint summary.
 //!
 //! This test is the BLS half of the OCS-fixture pin in
 //! `crates/rtd-sdk-types/tests/ocs_fixture.rs`. Together the two
@@ -15,7 +15,7 @@
 //!
 //! The fixtures are shared with the rtd-sdk-types test and live at
 //! `crates/rtd-sdk-types/tests/fixtures/ocs/`. They originate from
-//! PR #223 of MystenLabs/sui-rust-sdk at commit 25a17590.
+//! PR #223 of MystenLabs/rtd-rust-sdk at commit 25a17590.
 
 #![cfg(feature = "bls12381")]
 

@@ -1,6 +1,6 @@
-//! Compile-time validated macros for the Sui GraphQL API.
+//! Compile-time validated macros for the Rtd GraphQL API.
 //!
-//! Two macros, both validated against the embedded Sui GraphQL schema:
+//! Two macros, both validated against the embedded Rtd GraphQL schema:
 //!
 //! - [`Response`] — derive macro for response types. Generates JSON
 //!   deserialization from declarative field paths, catching unknown fields
@@ -332,7 +332,7 @@ pub fn derive_query_response(input: TokenStream) -> TokenStream {
     }
 }
 
-/// Validate a GraphQL query or mutation against the embedded Sui schema at
+/// Validate a GraphQL query or mutation against the embedded Rtd schema at
 /// compile time and return it as a `&'static str`.
 ///
 /// One or more sources can be supplied. An inline source is a string literal;
@@ -367,11 +367,11 @@ fn derive_query_response_impl(input: DeriveInput) -> Result<TokenStream2, syn::E
     let parsed = ResponseInput::from_derive_input(&input)?;
 
     // Load the GraphQL schema for validation.
-    // If a custom schema path is provided, load it; otherwise use the embedded Sui schema.
+    // If a custom schema path is provided, load it; otherwise use the embedded Rtd schema.
     let loaded_schema = if let Some(path) = &parsed.schema {
         // Resolve path relative to the crate's directory.
-        // SUI_GRAPHQL_SCHEMA_DIR is used by trybuild tests (which run from a temp directory).
-        let base_dir = std::env::var("SUI_GRAPHQL_SCHEMA_DIR")
+        // RTD_GRAPHQL_SCHEMA_DIR is used by trybuild tests (which run from a temp directory).
+        let base_dir = std::env::var("RTD_GRAPHQL_SCHEMA_DIR")
             .or_else(|_| std::env::var("CARGO_MANIFEST_DIR"))
             .unwrap();
         let full_path = std::path::Path::new(&base_dir).join(path);

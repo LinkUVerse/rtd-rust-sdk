@@ -1,6 +1,6 @@
 //! [`Coin`] and [`Balance`] intents and their shared resolver.
 //!
-//! Sui accounts hold funds in two forms: **coin objects** (`Coin<T>`)
+//! Rtd accounts hold funds in two forms: **coin objects** (`Coin<T>`)
 //! and **address balances** (fungible balances attached directly to an
 //! address). Move contracts can accept either form, so transactions
 //! need a way to automatically source the right one.
@@ -66,7 +66,7 @@
 //! coins = select_coins(total_required)   // loads up to 500
 //! shortfall = max(0, total_required - loaded_coin_balance)
 //!
-//! if SUI and gas coin enabled:
+//! if RTD and gas coin enabled:
 //!     // coins added as gas payment objects
 //!     sources = [tx.gas]
 //!     if shortfall > 0:
@@ -117,8 +117,8 @@ use std::collections::BTreeMap;
 use std::collections::HashSet;
 use rtd_rpc::field::FieldMask;
 use rtd_rpc::field::FieldMaskUtil;
-use rtd_rpc::proto::sui::rpc::v2::GetBalanceRequest;
-use rtd_rpc::proto::sui::rpc::v2::ListOwnedObjectsRequest;
+use rtd_rpc::proto::rtd::rpc::v2::GetBalanceRequest;
+use rtd_rpc::proto::rtd::rpc::v2::ListOwnedObjectsRequest;
 use rtd_sdk_types::Address;
 use rtd_sdk_types::Identifier;
 use rtd_sdk_types::StructTag;
@@ -134,8 +134,8 @@ use rtd_sdk_types::StructTag;
 /// ```
 /// use rtd_transaction_builder::intent::Coin;
 ///
-/// // Request 1 SUI (uses gas coin by default)
-/// let coin = Coin::sui(1_000_000_000);
+/// // Request 1 RTD (uses gas coin by default)
+/// let coin = Coin::rtd(1_000_000_000);
 ///
 /// // Request a custom coin type
 /// use rtd_sdk_types::StructTag;
@@ -162,7 +162,7 @@ impl Coin {
     /// use rtd_sdk_types::StructTag;
     /// use rtd_transaction_builder::intent::Coin;
     ///
-    /// let coin = Coin::new(StructTag::sui(), 1_000_000_000);
+    /// let coin = Coin::new(StructTag::rtd(), 1_000_000_000);
     /// ```
     pub fn new(coin_type: StructTag, balance: u64) -> Self {
         Self {
@@ -172,7 +172,7 @@ impl Coin {
         }
     }
 
-    /// Shorthand for requesting a SUI coin with the given balance.
+    /// Shorthand for requesting a RTD coin with the given balance.
     ///
     /// By default the resolver will draw from the gas coin. Call
     /// [`with_use_gas_coin(false)`](Self::with_use_gas_coin) to opt out.
@@ -180,11 +180,11 @@ impl Coin {
     /// ```
     /// use rtd_transaction_builder::intent::Coin;
     ///
-    /// let one_sui = Coin::sui(1_000_000_000);
+    /// let one_rtd = Coin::rtd(1_000_000_000);
     /// ```
-    pub fn sui(balance: u64) -> Self {
+    pub fn rtd(balance: u64) -> Self {
         Self {
-            coin_type: StructTag::sui(),
+            coin_type: StructTag::rtd(),
             balance,
             use_gas_coin: true,
         }
@@ -192,14 +192,14 @@ impl Coin {
 
     /// Control whether the resolver should draw from the gas coin.
     ///
-    /// This is only meaningful when the coin type is SUI. Pass `false` to force the resolver
-    /// to select non-gas SUI coins instead.
+    /// This is only meaningful when the coin type is RTD. Pass `false` to force the resolver
+    /// to select non-gas RTD coins instead.
     ///
     /// ```
     /// use rtd_transaction_builder::intent::Coin;
     ///
-    /// // Don't touch the gas coin -- select other SUI coins instead
-    /// let coin = Coin::sui(1_000_000_000).with_use_gas_coin(false);
+    /// // Don't touch the gas coin -- select other RTD coins instead
+    /// let coin = Coin::rtd(1_000_000_000).with_use_gas_coin(false);
     /// ```
     pub fn with_use_gas_coin(self, use_gas_coin: bool) -> Self {
         Self {
@@ -220,8 +220,8 @@ impl Coin {
 /// ```
 /// use rtd_transaction_builder::intent::Balance;
 ///
-/// // Request 1 SUI as a Balance<SUI>
-/// let bal = Balance::sui(1_000_000_000);
+/// // Request 1 RTD as a Balance<RTD>
+/// let bal = Balance::rtd(1_000_000_000);
 ///
 /// // Request a custom type
 /// use rtd_sdk_types::StructTag;
@@ -245,7 +245,7 @@ impl Balance {
     /// use rtd_sdk_types::StructTag;
     /// use rtd_transaction_builder::intent::Balance;
     ///
-    /// let bal = Balance::new(StructTag::sui(), 1_000_000_000);
+    /// let bal = Balance::new(StructTag::rtd(), 1_000_000_000);
     /// ```
     pub fn new(coin_type: StructTag, balance: u64) -> Self {
         Self {
@@ -255,7 +255,7 @@ impl Balance {
         }
     }
 
-    /// Shorthand for requesting a SUI balance with the given amount.
+    /// Shorthand for requesting a RTD balance with the given amount.
     ///
     /// By default the resolver will draw from the gas coin when falling back to the
     /// merge-and-split path. Call [`with_use_gas_coin(false)`](Self::with_use_gas_coin) to
@@ -264,11 +264,11 @@ impl Balance {
     /// ```
     /// use rtd_transaction_builder::intent::Balance;
     ///
-    /// let one_sui = Balance::sui(1_000_000_000);
+    /// let one_rtd = Balance::rtd(1_000_000_000);
     /// ```
-    pub fn sui(balance: u64) -> Self {
+    pub fn rtd(balance: u64) -> Self {
         Self {
-            coin_type: StructTag::sui(),
+            coin_type: StructTag::rtd(),
             balance,
             use_gas_coin: true,
         }
@@ -277,13 +277,13 @@ impl Balance {
     /// Control whether the resolver should draw from the gas coin when the merge-and-split
     /// path is used.
     ///
-    /// This is only meaningful when the coin type is SUI. Pass `false` to force the resolver
-    /// to select non-gas SUI coins instead.
+    /// This is only meaningful when the coin type is RTD. Pass `false` to force the resolver
+    /// to select non-gas RTD coins instead.
     ///
     /// ```
     /// use rtd_transaction_builder::intent::Balance;
     ///
-    /// let bal = Balance::sui(1_000_000_000).with_use_gas_coin(false);
+    /// let bal = Balance::rtd(1_000_000_000).with_use_gas_coin(false);
     /// ```
     pub fn with_use_gas_coin(self, use_gas_coin: bool) -> Self {
         Self {
@@ -346,7 +346,7 @@ impl IntentResolver for Resolver {
                 if coin.balance == 0 {
                     zero_values.push((id, coin.coin_type.clone(), IntentKind::Coin));
                 } else {
-                    let coin_type = if coin.coin_type == StructTag::sui() && coin.use_gas_coin {
+                    let coin_type = if coin.coin_type == StructTag::rtd() && coin.use_gas_coin {
                         CoinType::Gas
                     } else {
                         CoinType::Coin(coin.coin_type.clone())
@@ -361,7 +361,7 @@ impl IntentResolver for Resolver {
                 if bal.balance == 0 {
                     zero_values.push((id, bal.coin_type.clone(), IntentKind::Balance));
                 } else {
-                    let coin_type = if bal.coin_type == StructTag::sui() && bal.use_gas_coin {
+                    let coin_type = if bal.coin_type == StructTag::rtd() && bal.use_gas_coin {
                         CoinType::Gas
                     } else {
                         CoinType::Coin(bal.coin_type.clone())
@@ -474,7 +474,7 @@ impl Resolver {
     ///
     /// - **gas coin**: coins are added as gas payment objects and the gas
     ///   coin (`tx.gas`) is the merge base. AB shortfall includes a ~0.5
-    ///   SUI buffer for gas fees. No remainder handling.
+    ///   RTD buffer for gas fees. No remainder handling.
     /// - **non-gas**: first loaded coin is the merge base. Remainder is
     ///   sent back to AB when AB was used or Balance intents are present.
     async fn resolve_merge_and_split(
@@ -484,7 +484,7 @@ impl Resolver {
         requests: &[Request],
     ) -> Result<(), BoxError> {
         let (coin_type, use_gas_coin) = match coin_type {
-            CoinType::Gas => (StructTag::sui(), true),
+            CoinType::Gas => (StructTag::rtd(), true),
             CoinType::Coin(t) => (t, false),
         };
         let coin_type = &coin_type;

@@ -1,4 +1,4 @@
-//! Known-answer tests for OCS proof verification against a real Sui
+//! Known-answer tests for OCS proof verification against a real Rtd
 //! checkpoint.
 //!
 //! The fixture in `tests/fixtures/ocs/1137.chk` is checkpoint 1137 of an
@@ -14,8 +14,8 @@
 //! leaf BCS layout, the artifacts-digest derivation, or either proof
 //! envelope will break one of these assertions.
 //!
-//! The fixture was lifted from PR #223 of MystenLabs/sui-rust-sdk
-//! (`crates/sui-authenticated-events-client/tests/test_files/ocs/1137.chk`
+//! The fixture was lifted from PR #223 of MystenLabs/rtd-rust-sdk
+//! (`crates/rtd-authenticated-events-client/tests/test_files/ocs/1137.chk`
 //! at commit 25a17590), where it was originally captured for the
 //! relocated authenticated-events client.
 //!
